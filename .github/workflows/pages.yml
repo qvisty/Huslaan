@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '15 7 * * 1-5'
+    - cron: '15 7-16 * * 1-5'
   workflow_dispatch:
 permissions:
   contents: write
@@ -40,7 +40,7 @@ jobs:
       - name: Klargør offentlig side
         run: |
           mkdir _site
-          cp index.html style.css app.mjs market.mjs model.mjs favicon.svg .nojekyll _site/
+          cp index.html style.css app.mjs market.mjs model.mjs feed.mjs favicon.svg .nojekyll _site/
           cp -r data _site/
       - uses: actions/upload-pages-artifact@v3
         with:

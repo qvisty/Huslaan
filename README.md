@@ -8,16 +8,18 @@ Personligt låneoverblik på [GitHub Pages](https://qvisty.github.io/Huslaan/). 
 
 Ingen navn, adresse, individuelt lånenummer, dokumenter eller Library referencer offentliggøres. Repoets ejer og økonomiske oplysninger er offentlige, så fjernelse af direkte identifikatorer er ikke en garanti for anonymitet. Den komplette private registrering opbevares separat.
 
-Ændringer i felterne bruges kun i den åbne side og sendes ikke til kurskilderne. Ingen cookies eller browserlagring. Genindlæsning gendanner repoets saldi. GitHub og kurskilden kan logge forbindelsens IP adresse.
+Ændringer i felterne bruges kun i den åbne side og sendes ikke til kurskilderne. Ingen cookies eller browserlagring. Genindlæsning gendanner repoets saldi. GitHub kan logge brugerens IP adresse. Browseren kontakter kun GitHub Pages; kurskilderne kontaktes af baggrundsjobbet.
 
 ## Sådan søges muligheder
 
-1. Siden søger ved åbning og med knappen **Søg aktuelle muligheder** i den samme offentlige kursservice, som Totalkredits kurskomponent anvender. Kun et offentligt produktfilter og handelsdato sendes, aldrig gældstal.
+1. Siden læser sit offentliggjorte kursgrundlag ved åbning og med **Vis nyeste kurser**. Browseren kontakter ikke længere kursbankens API direkte. `feed.mjs` genindlæser sidens egen `data/marked.json` uden browsercache. Knappen starter ikke en ny søgning hos banken, og datoen på kursdata ændres ikke af en genindlæsning.
 2. De almindelige nedkonverteringskort bruger fortsat fast rente med afdrag og lavere kupon end vores 5 %. To ekstra sammenligninger søger 30 års løbetid: laveste beregnede startbetaling med afdrag samt Fastrente+ med 30 års afdragsfrihed. Her undersøges også F-kort og de offentliggjorte kontantlånsrenter for F3/F5. Lukkede, udaterede og gamle produkter udpeges ikke som billigst.
-3. GitHub Actions søger også på hverdage kl. 07.15 UTC samt ved kodeændringer. Først kursservice, derefter Nykredit Markets' markedsrapport. `scripts/update_market.py` bruger standardbiblioteket, Node og `pdftotext`. Kun entydige prisrækker aflæses, aldrig udstedelsesbeløb. Den automatiske kørsel gemmer `data/marked.json` og udgiver siden.
+3. GitHub Actions søger hver time på hverdage kl. 07.15 til 16.15 UTC samt ved kodeændringer. Kun et offentligt produktfilter og handelsdato sendes til kilderne, aldrig gældstal. Først kursservice, derefter Nykredit Markets' markedsrapport. `scripts/update_market.py` bruger standardbiblioteket, Node og `pdftotext`. Kun entydige prisrækker aflæses, aldrig udstedelsesbeløb. Den automatiske kørsel gemmer `data/marked.json` og udgiver siden.
 4. Et kildeudfald bevarer det seneste markedsgrundlag med den oprindelige kursdato. `lastSearch` viser det særskilte søgeforsøg. En fejlet søgning gør ikke gamle kurser nye. Kurser over tre kalenderdage gamle eller med fremtidig dato får ingen aktuel vurdering.
 
 GitHub kan forsinke planlagte kørsler og deaktivere dem efter længere tids inaktivitet. Kørsel kan startes under Actions → Søg kurser og udgiv siden → Run workflow. I Settings → Pages skal Source være **GitHub Actions**. Offentliggørelsen indeholder kun en udtrykkelig liste af webfiler og `data`, aldrig private mapper.
+
+Ved hvert forslag vises den beregnede månedlige betaling og restgæld efter 10 år for vores nuværende lån som små sammenligningstal. De beregnes ud fra de samme indtastede saldi, samme startdato og lånevilkår som forslaget. De er ikke den historisk oplyste terminsydelse, som fortsat står under lånevilkår. Alle nye betalinger vises som beløb, med ændringen særskilt.
 
 ## Kurser og foreløbige vurderinger
 

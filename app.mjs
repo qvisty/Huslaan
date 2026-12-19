@@ -1,5 +1,6 @@
 import { indicativeDates } from './model.mjs?v=20261219-9';
-import { assessMarket, assessPaymentOptions, searchOfficial } from './market.mjs?v=20261219-9';
+import { assessMarket, assessPaymentOptions } from './market.mjs?v=20261219-10';
+import { loadPublishedMarket, publishedMarketState } from './feed.mjs?v=20261219-10';
 
 const $ = id => document.getElementById(id);
 const money = n => new Intl.NumberFormat('da-DK', { style: 'currency', currency: 'DKK', maximumFractionDigits: 0 }).format(n);
@@ -27,9 +28,12 @@ function external(parent, title, url) {
   link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
   return link;
 }
-function detail(parent, title, content) {
+function detail(parent, title, content, comparison = null) {
   const row = document.createElement('div'); row.className = 'offer-detail';
-  block(row, 'dt', title); block(row, 'dd', content); parent.append(row);
+  block(row, 'dt', title);
+  const amount = block(row, 'dd', ''); block(amount, 'span', content, 'metric-value');
+  if (comparison) block(amount, 'small', comparison, 'metric-comparison');
+  parent.append(row); return amount;
 }
 function renderPaymentOptions(principal) {
   const parent = $('payment-options'); parent.replaceChildren();
@@ -43,12 +47,12 @@ function renderPaymentOptions(principal) {
     block(card, 'h3', `${option.type} · 30 år · ${option.interestOnly ? 'uden afdrag' : 'med afdrag'}`);
     block(card, 'p', `${option.product.variable ? 'Variabel rente' : `${pct(option.product.rate)} fast rente`} · ${dateText(option.product.quoteDate)}`, 'hint quote-line');
     const metrics = block(card, 'dl', '', 'offer-metrics');
-    detail(metrics, 'Betaling pr. måned', range(option.monthly));
+    detail(metrics, 'Betaling pr. måned', range(option.monthly), `Vores lån nu: ca. ${money(result.currentMonthly)} (beregnet)`);
     if (option.monthly[1] <= option.currentMonthly) detail(metrics, 'Mindre end nu pr. måned', range([option.currentMonthly - option.monthly[1], option.currentMonthly - option.monthly[0]]));
     else block(card, 'p', 'Betalingen kan ligge over vores nuværende betaling.', 'hint');
     detail(metrics, 'Ny realkreditgæld', money(option.newPrincipal));
     detail(metrics, 'Samlet pris for skiftet', option.priceLoss >= 0 ? `${money(option.priceLoss)} + gebyrer` : `Gebyrer minus ${money(-option.priceLoss)} i kursgevinst`);
-    detail(metrics, 'Restgæld efter 10 år', money(option.debtAfter10));
+    detail(metrics, 'Restgæld efter 10 år', money(option.debtAfter10), `Hvis vi beholder lånet: ${money(result.currentDebtAfter10)}`);
     block(card, 'p', 'Overslag før skat og gebyrer. Spændet afhænger af bankens bidragssats.', 'hint');
     const evaluation = block(card, 'div', '', 'offer-evaluation');
     block(evaluation, 'h4', 'Det skal vi vide');
@@ -100,9 +104,11 @@ function renderOffers(principal, creditPrincipal) {
     if (!candidate.fresh) block(card, 'p', 'Kursen er ikke aktuel. Søg igen, før vi bruger tallene.', 'market-warning');
     if (bond.referenceOnly) block(card, 'p', 'Kursen er et skøn fra en markedsrapport.', 'hint');
     const metrics = block(card, 'dl', '', 'offer-metrics');
-    detail(metrics, 'Betaling pr. måned', `${money(Math.abs(calc.monthlySaving))} ${calc.monthlySaving >= 0 ? 'mindre' : 'mere'}`);
+    const payment = detail(metrics, 'Betaling pr. måned', money(calc.newLoan[1].payment / 3), `Vores lån nu: ca. ${money(calc.oldLoan[1].payment / 3)} (beregnet)`);
+    block(payment, 'small', `${money(Math.abs(calc.monthlySaving))} ${calc.monthlySaving >= 0 ? 'mindre' : 'mere'} end nu`, 'payment-change');
     detail(metrics, 'Ny realkreditgæld', money(calc.newPrincipal));
     detail(metrics, 'Samlet pris for skiftet', `${money(calc.priceLoss)} + gebyrer`);
+    detail(metrics, 'Restgæld efter 10 år', money(calc.newLoan[Math.min(40, calc.newLoan.length - 1)].debt), `Hvis vi beholder lånet: ${money(calc.oldLoan[Math.min(40, calc.oldLoan.length - 1)].debt)}`);
     block(card, 'p', 'Kurstabet er med i den nye gæld. Gebyrer mangler i gæld og betaling. Betaling før skat. Friværdikontoen fortsætter som nu.', 'hint');
     const evaluation = block(card, 'div', '', 'offer-evaluation');
     block(evaluation, 'h4', 'Vores vurdering');
@@ -147,18 +153,25 @@ function renderOffers(principal, creditPrincipal) {
   }
 }
 
+function marketStatus() {
+  const state = publishedMarketState(market);
+  const stamp = state.retrievedAt ? new Date(state.retrievedAt) : null;
+  const when = stamp && Number.isFinite(stamp.getTime()) ? stamp.toLocaleString('da-DK', {timeZone: 'Europe/Copenhagen', dateStyle: 'short', timeStyle: 'short'}) : null;
+  if (!state.fresh) return 'Kurserne er ikke aktuelle. Afvent en opdatering, før vi bruger tallene.';
+  if (state.lastSearchFailed) return `Viser kurser${when ? ` hentet ${when}` : ''}. Den seneste søgning hos kilden lykkedes ikke.`;
+  return `${when ? `Kurser hentet ${when}.` : 'Nyeste offentliggjorte kurser er indlæst.'} Opdateres automatisk i dagtimerne på hverdage.`;
+}
 async function refreshMarket() {
   if (searching || !profile) return;
   searching = true; $('search-market').disabled = true;
-  text('market-status', 'Henter nye kurser…');
+  text('market-status', 'Henter de nyeste offentliggjorte kurser…');
   try {
-    const found = await searchOfficial();
-    market = { ...market, ...found }; render();
-    text('market-status', 'Kurserne er hentet hos Totalkredit.');
+    market = await loadPublishedMarket(); render();
+    text('market-status', marketStatus());
   } catch {
     text('market-status', market
-      ? 'Kunne ikke hente nye kurser. Vi viser de senest gemte tal med dato.'
-      : 'Kurserne kunne ikke hentes. Prøv igen.');
+      ? `Siden kunne ikke genindlæse kurserne. ${marketStatus()}`
+      : 'Kursgrundlaget kunne ikke indlæses. Prøv igen.');
   } finally { searching = false; $('search-market').disabled = false; }
 }
 
@@ -211,9 +224,5 @@ try {
   const response = await fetch('./data/profil.json', { cache: 'no-store' });
   if (!response.ok) throw new Error('Låneoplysningerne kunne ikke indlæses.');
   profile = await response.json();
-  try {
-    const source = await fetch('./data/marked.json', { cache: 'no-store' });
-    if (source.ok) market = await source.json();
-  } catch { /* Den direkte søgning forsøges også uden et lokalt markedsgrundlag. */ }
-  fixedDetails(); restore(); void refreshMarket();
+  fixedDetails(); restore(); await refreshMarket();
 } catch (error) { text('status', error.message); $('status').classList.add('error'); }

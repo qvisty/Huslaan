@@ -61,3 +61,12 @@ test('Kontantlånsrenter får ikke opdigtede obligationskurser eller fondskoder'
   const f=market.loanProducts.find(b=>b.product==='F5');
   assert.equal(f.cashLoan,true); assert.equal(f.isin,undefined); assert.equal(f.calculationPrice,undefined);
 });
+
+test('Nuværende gæld efter 10 år er ens i alle sammenligninger og følger den indtastede saldo',()=>{
+ const result=assessPaymentOptions(profile,principal,market,now);
+ const regular=assessMarket(profile,principal,219000,market,now);
+ for(const candidate of regular.candidates) assert.equal(result.currentDebtAfter10,candidate.calculation.oldLoan[40].debt);
+ const changed=assessPaymentOptions(profile,principal+10000,market,now);
+ assert.ok(changed.currentDebtAfter10>result.currentDebtAfter10);
+ assert.ok(changed.currentMonthly>result.currentMonthly);
+});

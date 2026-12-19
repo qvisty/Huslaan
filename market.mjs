@@ -172,6 +172,6 @@ export function assessPaymentOptions(profile, principal, market, now = new Date(
   }
   const amortising = options.filter(p => !p.interestOnly).sort((a,b) => a.monthly[1] - b.monthly[1]);
   const withoutPayments = options.filter(p => p.interestOnly).sort((a,b) => a.monthly[1] - b.monthly[1]);
-  return { currentMonthly: currentRows[1].payment / 3, cheapest: amortising[0] ?? null, interestOnly: withoutPayments[0] ?? null,
+  return { currentMonthly: currentRows[1].payment / 3, currentDebtAfter10: currentRows[Math.min(40, currentRows.length - 1)].debt, cheapest: amortising[0] ?? null, interestOnly: withoutPayments[0] ?? null,
     compared: [...new Set(amortising.map(p => p.type))], timing };
 }
