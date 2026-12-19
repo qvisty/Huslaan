@@ -103,3 +103,16 @@ export function indicativeDates(year) {
     term: `${year}-${String(tm).padStart(2, '0')}-${td}`
   }));
 }
+
+// Simpel betalingstid. Ingen prognose for renter, restgæld eller salgskurs.
+export function simplePaymentPayback({cost, savingsLow, savingsHigh = savingsLow, monthsAvailable}) {
+  finite(cost, 'Omkostning'); finite(monthsAvailable, 'Sammenligningsperiode', 1);
+  if (!Number.isFinite(savingsLow) || !Number.isFinite(savingsHigh) || savingsHigh < savingsLow) throw new Error('Ugyldig betalingsforskel.');
+  if (savingsHigh <= 0) return {status: 'no-saving', minMonths: null, maxMonths: null};
+  if (cost === 0) return {status: 'no-cost', minMonths: 0, maxMonths: 0};
+  const minMonths = Math.ceil(cost / savingsHigh);
+  const maxMonths = savingsLow > 0 ? Math.ceil(cost / savingsLow) : null;
+  if (minMonths > monthsAvailable) return {status: 'beyond-term', minMonths, maxMonths};
+  if (maxMonths === null || maxMonths > monthsAvailable) return {status: 'conditional', minMonths, maxMonths};
+  return {status: 'estimate', minMonths, maxMonths};
+}

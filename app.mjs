@@ -1,4 +1,4 @@
-import { indicativeDates } from './model.mjs?v=20261219-9';
+import { indicativeDates, simplePaymentPayback } from './model.mjs?v=20261219-11';
 import { assessMarket, assessPaymentOptions } from './market.mjs?v=20261219-10';
 import { loadPublishedMarket, publishedMarketState } from './feed.mjs?v=20261219-10';
 
@@ -35,6 +35,21 @@ function detail(parent, title, content, comparison = null) {
   if (comparison) block(amount, 'small', comparison, 'metric-comparison');
   parent.append(row); return amount;
 }
+function paybackDetail(metrics, cost, savingsLow, savingsHigh, monthsAvailable, fresh = true) {
+  const duration = months => {
+    const years = Math.floor(months / 12), rest = months % 12;
+    return [years ? `${years} år` : '', rest ? `${rest} mdr.` : ''].filter(Boolean).join(' og ');
+  };
+  if (!fresh) { detail(metrics, 'Break-even via ydelsen', 'Afventer ny kurs'); return; }
+  const result = simplePaymentPayback({cost: Math.max(0, cost), savingsLow, savingsHigh, monthsAvailable});
+  let label;
+  if (result.status === 'no-saving') label = 'Ingen lavere ydelse';
+  else if (result.status === 'no-cost') label = 'Afhænger af gebyrerne';
+  else if (result.status === 'beyond-term') label = 'Ikke inden for løbetiden';
+  else if (result.status === 'conditional') label = `Tidligst ${duration(result.minMonths)}`;
+  else label = result.minMonths === result.maxMonths ? `Ca. ${duration(result.minMonths)}` : `Ca. ${duration(result.minMonths)} til ${duration(result.maxMonths)}`;
+  detail(metrics, 'Break-even via ydelsen', label, result.status === 'no-saving' ? 'Kan ikke dækkes via lavere betaling.' : 'Kurstabet alene. Gebyrer mangler.');
+}
 function renderPaymentOptions(principal) {
   const parent = $('payment-options'); parent.replaceChildren();
   const result = assessPaymentOptions(profile, principal, market);
@@ -51,8 +66,9 @@ function renderPaymentOptions(principal) {
     if (option.monthly[1] <= option.currentMonthly) detail(metrics, 'Mindre end nu pr. måned', range([option.currentMonthly - option.monthly[1], option.currentMonthly - option.monthly[0]]));
     else block(card, 'p', 'Betalingen kan ligge over vores nuværende betaling.', 'hint');
     detail(metrics, 'Ny realkreditgæld', money(option.newPrincipal));
-    detail(metrics, 'Samlet pris for skiftet', option.priceLoss >= 0 ? `${money(option.priceLoss)} + gebyrer` : `Gebyrer minus ${money(-option.priceLoss)} i kursgevinst`);
+    detail(metrics, 'Kurstab + gebyrer', option.priceLoss >= 0 ? `${money(option.priceLoss)} + gebyrer` : `Gebyrer minus ${money(-option.priceLoss)} i kursgevinst`);
     detail(metrics, 'Restgæld efter 10 år', money(option.debtAfter10), `Hvis vi beholder lånet: ${money(result.currentDebtAfter10)}`);
+    paybackDetail(metrics, option.priceLoss, option.currentMonthly - option.monthly[1], option.currentMonthly - option.monthly[0], Math.min(120, result.timing.quarters) * 3);
     block(card, 'p', 'Overslag før skat og gebyrer. Spændet afhænger af bankens bidragssats.', 'hint');
     const evaluation = block(card, 'div', '', 'offer-evaluation');
     block(evaluation, 'h4', 'Det skal vi vide');
@@ -65,6 +81,7 @@ function renderPaymentOptions(principal) {
     }
     const details = block(card, 'details', ''); block(details, 'summary', 'Se beregning og vilkår');
     block(details, 'p', `Beregnet rente: ${pct(option.product.rate)}. Bidrag: ${pct(option.contributionBand[0])} til ${pct(option.contributionBand[1])} fra Totalkredits prisblad. Vores endelige sats kendes ikke. KundeKroner er med til udgangen af 2029.`, 'hint');
+    block(details, 'p', 'Break-even her er kurstab delt med lavere betaling, før gebyrer. Færre afdrag kan give lavere betaling uden en samlet gevinst. En ændret rente eller bidragssats ændrer også tiden.', 'hint');
     if (kind === 'cheapest') block(details, 'p', `Sammenlignet med 30 års løbetid og samme gæld: ${result.compared.join(', ')}. Vi vælger den laveste startbetaling ved den høje ende af de viste bidragsspænd. Det er ikke et tilbud fra hele markedet.`, 'hint');
     if (option.product.variable) {
       block(details, 'p', `Hvis renten var 2 procentpoint højere fra start, ville betalingen være cirka ${money(option.stressedMonthly)} pr. måned ved den høje bidragssats. Fremtidige betalinger er ikke beregnet som en sikker besparelse.`, 'hint');
@@ -72,6 +89,7 @@ function renderPaymentOptions(principal) {
     }
     if (option.interestOnly) block(details, 'p', 'Fastrente+ kræver, at realkreditgælden og eventuelle foranstående lån ligger under 60 % af boligens værdi for fuld afdragsfrihed. Banken skal godkende boligværdi, sikkerhed og lånet. Gælden skal indfries i sidste termin; nyt lån er ikke garanteret.', 'hint');
     else block(details, 'p', 'Planen afvikler realkreditgælden over 30 år. Gebyrer lagt ind i lånet vil øge både gæld og betaling.', 'hint');
+    if (!option.product.variable) block(details, 'p', 'Sælger vi før udløb, kan en lavere indfrielseskurs reducere gælden. Den mulighed er ikke regnet med i tilbagebetalingstiden.', 'hint');
     if (option.product.isin) block(details, 'p', `Fondskode: ${option.product.isin}`, 'hint');
     external(details, 'Se kurskilde ↗', option.product.source);
     parent.append(card);
@@ -107,11 +125,12 @@ function renderOffers(principal, creditPrincipal) {
     const payment = detail(metrics, 'Betaling pr. måned', money(calc.newLoan[1].payment / 3), `Vores lån nu: ca. ${money(calc.oldLoan[1].payment / 3)} (beregnet)`);
     block(payment, 'small', `${money(Math.abs(calc.monthlySaving))} ${calc.monthlySaving >= 0 ? 'mindre' : 'mere'} end nu`, 'payment-change');
     detail(metrics, 'Ny realkreditgæld', money(calc.newPrincipal));
-    detail(metrics, 'Samlet pris for skiftet', `${money(calc.priceLoss)} + gebyrer`);
+    detail(metrics, 'Kurstab + gebyrer', `${money(calc.priceLoss)} + gebyrer`);
     detail(metrics, 'Restgæld efter 10 år', money(calc.newLoan[Math.min(40, calc.newLoan.length - 1)].debt), `Hvis vi beholder lånet: ${money(calc.oldLoan[Math.min(40, calc.oldLoan.length - 1)].debt)}`);
+    paybackDetail(metrics, calc.priceLoss, calc.monthlySaving, calc.monthlySaving, Math.min(calc.oldLoan.length - 1, calc.newLoan.length - 1) * 3, candidate.fresh);
     block(card, 'p', 'Kurstabet er med i den nye gæld. Gebyrer mangler i gæld og betaling. Betaling før skat. Friværdikontoen fortsætter som nu.', 'hint');
     const evaluation = block(card, 'div', '', 'offer-evaluation');
-    block(evaluation, 'h4', 'Vores vurdering');
+    block(evaluation, 'h4', 'Vores vurdering uden kursgevinst');
     if (!candidate.fresh) {
       block(evaluation, 'p', 'Vi skal have en ny kurs for at vurdere muligheden.');
     } else if (candidate.budget5 > 0) {
@@ -122,6 +141,8 @@ function renderOffers(principal, creditPrincipal) {
       if (candidate.budget10 > 0) block(evaluation, 'p', 'Kan være relevant, hvis vi beholder lånet længere.');
     }
     const details = block(card, 'details', ''); block(details, 'summary', 'Se pris og forudsætninger');
+    block(details, 'h4', 'Tilbagebetalingstid via ydelsen');
+    block(details, 'p', 'Kurstab delt med den lavere månedsbetaling giver det viste antal måneder. Vi antager samme betalingsforskel hele tiden. Gebyrer er ikke kendt, så den samlede tid kan endnu ikke opgøres.', 'hint');
     block(details, 'h4', 'Kurstab og gebyrer');
     block(details, 'p', `Kurstab: ${money(calc.priceLoss)} Hertil kommer gebyrer og andre udgifter. Tilsammen er det prisen for at skifte lån.`, 'hint');
     block(details, 'h4', 'Hvad må gebyrerne koste?');

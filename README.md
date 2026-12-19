@@ -43,6 +43,14 @@ Fuld 30 års afdragsfrihed beregnes kun på den særlige Fastrente+ serie, ident
 
 Kilder: [prisblad](https://www.totalkredit.dk/SysSiteAssets/dokumenter/privat/prisblad/prisblad--privat.pdf), [Fastrente+ vilkår](https://www.totalkredit.dk/siteassets/dokumenter/privat/pdf/lanevilkar/totalkredits-lanevilkar-for-fastrente.pdf), [F-kort](https://www.totalkredit.dk/boliglan/valg-af-lan/lantyper/fkort/).
 
+## Simpel break-even via ydelsen og senere salg
+
+Feltet **Break-even via ydelsen** viser kurstabet delt med den positive månedlige betalingsforskel, rundet op til hele måneder. De samlede gebyrer kendes endnu ikke, så feltet er udtrykkeligt kun for kurstabet. Det er ikke en færdig tilbagebetalingstid for alle omkostninger. Gebyrer finansieret i lånet påvirker både gæld og betaling og skal med, når et konkret tilbud foreligger.
+
+Betalingsforskellen antages konstant. Ved bidragsspænd vises et tidsinterval. Ved højere betaling vises intet nulpunkt via ydelsen, og tider ud over de to låns fælles løbetid udpeges ikke som et muligt nulpunkt. Hvis betalingsforskellen kun er positiv i en del af spændet, vises den tidligste beregnede tid som betinget. Den simple tid er et budgettal, ikke en samlet gevinst: udskudte afdrag, gælden bagefter, skat, ændret rente og bidrag kan ændre økonomien. Den øvrige 5/10 års vurdering bruger fortsat betalinger plus nominel restgæld.
+
+Kurstab ved optagelse er ikke nødvendigvis et endeligt realiseret tab. Ved salg før udløb kan et fastforrentet lån muligvis indfries under kurs 100. Det kan dække noget eller hele den øgede nominelle gæld. Både vores nuværende 5 % lån og det nye lån kan have en sådan mulighed; begge indfrielsesbeløb skal med i en salgssammenligning. Fremtidige kurser gættes ikke. Vurderingerne markeres derfor som uden fremtidig kursgevinst. Se [Totalkredit om kurstab og senere kursgevinst](https://www.totalkredit.dk/boliglan/nyhedsoversigt/2026/11/chefanalytikerens-klumme-derfor-kan-fast-rente-vare-det-helt-rigtige-valg--trods-kurstab/).
+
 ## Beregningsmodel
 
 `model.mjs` beregner kvartalsannuiteter og betalinger plus nominel restgæld. Ny realkreditgæld er `(indfrielsesbeløb + eventuel kontogæld + finansierede omkostninger − egenbetaling) / (nettokurs / 100)`. Kurstab og finansierede gebyrer tælles gennem gæld og betalinger én gang. Beløb afrundes i visningen, ikke i beregningsrækkerne.
