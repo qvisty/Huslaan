@@ -1,6 +1,7 @@
 import { indicativeDates, simplePaymentPayback, firstDebtCrossing } from './model.mjs?v=20261219-12';
 import { assessMarket, assessPaymentOptions } from './market.mjs?v=20261219-10';
 import { loadPublishedMarket, publishedMarketState } from './feed.mjs?v=20261219-10';
+import { overviewRows, visibleCandidates, visiblePaymentOption } from './overview.mjs?v=20261219-14';
 
 const $ = id => document.getElementById(id);
 const money = n => new Intl.NumberFormat('da-DK', { style: 'currency', currency: 'DKK', maximumFractionDigits: 0 }).format(n);
@@ -39,16 +40,19 @@ function duration(months) {
   const years = Math.floor(months / 12), rest = months % 12;
   return [years ? `${years} år` : '', rest ? `${rest} mdr.` : ''].filter(Boolean).join(' og ');
 }
-function paybackDetail(metrics, cost, savingsLow, savingsHigh, monthsAvailable, fresh = true) {
-  if (!fresh) { detail(metrics, 'Break-even via ydelsen', 'Afventer ny kurs'); return; }
-  const result = simplePaymentPayback({cost: Math.max(0, cost), savingsLow, savingsHigh, monthsAvailable});
+function paybackLabel(result) {
   let label;
   if (result.status === 'no-saving') label = 'Ingen lavere ydelse';
   else if (result.status === 'no-cost') label = 'Afhænger af gebyrerne';
   else if (result.status === 'beyond-term') label = 'Ikke inden for løbetiden';
   else if (result.status === 'conditional') label = `Tidligst ${duration(result.minMonths)}`;
   else label = result.minMonths === result.maxMonths ? `Ca. ${duration(result.minMonths)}` : `Ca. ${duration(result.minMonths)} til ${duration(result.maxMonths)}`;
-  detail(metrics, 'Break-even via ydelsen', label, result.status === 'no-saving' ? 'Kan ikke dækkes via lavere betaling.' : 'Kurstabet alene. Gebyrer mangler.');
+  return label;
+}
+function paybackDetail(metrics, cost, savingsLow, savingsHigh, monthsAvailable, fresh = true) {
+  if (!fresh) { detail(metrics, 'Break-even via ydelsen', 'Afventer ny kurs'); return; }
+  const result = simplePaymentPayback({cost: Math.max(0, cost), savingsLow, savingsHigh, monthsAvailable});
+  detail(metrics, 'Break-even via ydelsen', paybackLabel(result), result.status === 'no-saving' ? 'Kan ikke dækkes via lavere betaling.' : 'Kurstabet alene. Gebyrer mangler.');
 }
 function debtCrossingDetails(metrics, calculation, fresh) {
   if (!fresh) { detail(metrics, 'Lavere restgæld efter', 'Afventer ny kurs'); return null; }
@@ -59,14 +63,54 @@ function debtCrossingDetails(metrics, calculation, fresh) {
   detail(metrics, 'Samlet økonomi i balance efter', balance === null ? 'Ikke i det beregnede forløb' : balance === 0 ? 'Fra start' : `Ca. ${duration(balance * 3)}`, 'Betalinger + restgæld. Før gebyrer og kursgevinst.');
   return crossing;
 }
-function renderPaymentOptions(principal) {
+function renderOverview(regular, payment) {
+  const parent = $('overview-rows'); parent.replaceChildren();
+  const rows = overviewRows(profile, regular, payment);
+  const symbols = {current: '⌂', fixed: '↘', faster: '↗', variable: '≈', interestOnly: 'Ⅱ'};
+  const range = ([low, high]) => Math.abs(high - low) < .005 ? money(low) : `${num(low, 0)} til ${money(high)}`;
+  const term = years => `${Math.floor(years)} år${years % 1 ? ` og ${Math.round(years % 1 * 12)} mdr.` : ''}`;
+  for (const row of rows) {
+    const tr = block(parent, 'tr', '', row.kind === 'current' ? 'overview-current' : '');
+    const loan = block(tr, 'th', ''); loan.scope = 'row';
+    const title = block(loan, 'div', '', 'overview-loan');
+    const icon = block(title, 'span', symbols[row.kind], `overview-icon icon-${row.kind}`); icon.setAttribute('aria-hidden', 'true');
+    const name = block(title, 'a', `${row.name} · ${term(row.years)}`); name.href = `#${row.id}`;
+    block(loan, 'small', row.note, 'overview-sub');
+    if (row.quoteDate) block(loan, 'small', `${dateText(row.quoteDate)}${row.referenceOnly ? ' · kurs skøn' : ''}`, 'overview-sub');
+    if (!row.fresh) tr.classList.add('overview-stale');
+    const monthly = block(tr, 'td', ''); block(monthly, 'strong', range(row.monthly));
+    if (row.kind === 'current') block(monthly, 'small', 'Sammenlign med denne', 'overview-sub');
+    else {
+      const [low, high] = row.difference;
+      const change = high <= 0 ? `${range([-high, -low])} mindre` : low >= 0 ? `${range([low, high])} mere` : 'Kan være højere eller lavere';
+      block(monthly, 'small', change, `overview-sub ${high <= 0 ? 'overview-saving' : ''}`);
+    }
+    const cost = block(tr, 'td', row.priceLoss === null ? 'Intet skift' : money(row.priceLoss));
+    if (row.priceLoss !== null) block(cost, 'small', '+ gebyrer', 'overview-sub');
+    block(tr, 'td', money(row.debtAfter10));
+    const timing = block(tr, 'td', '');
+    if (row.kind === 'current') block(timing, 'span', 'Vores udgangspunkt');
+    else if (!row.fresh) block(timing, 'span', 'Afventer ny kurs');
+    else if (row.timing.kind === 'total') {
+      block(timing, 'strong', row.timing.months === null ? 'Ikke i forløbet' : row.timing.months === 0 ? 'Fra start' : `Ca. ${duration(row.timing.months)}`);
+      block(timing, 'small', 'Betalinger + restgæld', 'overview-sub');
+      if (row.timing.crossing) block(timing, 'small', `Lavere gæld efter ${duration(row.timing.crossing.months) || '0 mdr.'}`, 'overview-sub');
+    } else {
+      block(timing, 'strong', paybackLabel(row.timing));
+      block(timing, 'small', 'Kurstab via lavere ydelse', 'overview-sub');
+    }
+  }
+  text('overview-status', marketStatus());
+  if (rows.length === 1) text('overview-status', 'Ingen forslag med brugbare kurser inden for vores betalingsgrænse.');
+}
+
+function renderPaymentOptions(result) {
   const parent = $('payment-options'); parent.replaceChildren();
-  const result = assessPaymentOptions(profile, principal, market);
   text('current-monthly', `Vores realkredit nu: cirka ${money(result.currentMonthly)} pr. måned. Kun realkreditten sammenlignes; friværdikontoen fortsætter som nu.`);
   const range = ([low, high]) => `${num(low, 0)} til ${money(high)}`;
   for (const [kind, option] of [['cheapest', result.cheapest], ['interestOnly', result.interestOnly]]) {
-    if (option && option.monthly[1] > result.currentMonthly + 1000) continue;
-    const card = block(parent, 'article', '', 'panel market-offer payment-option');
+    if (!visiblePaymentOption(option)) continue;
+    const card = block(parent, 'article', '', 'panel market-offer payment-option'); card.id = `payment-${kind}`;
     block(card, 'p', kind === 'cheapest' ? 'Lavest beregnet betaling med afdrag' : 'Sammenlign med 30 års afdragsfrihed', 'offer-assessment');
     if (!option) { block(card, 'p', 'Mangler en aktuel kurs. Opdater mulighederne.'); continue; }
     block(card, 'h3', `${option.type} · 30 år · ${option.interestOnly ? 'uden afdrag' : 'med afdrag'}`);
@@ -108,9 +152,11 @@ function renderPaymentOptions(principal) {
 
 function renderOffers(principal, creditPrincipal) {
   const parent = $('offers'); parent.replaceChildren();
-  if (!market) { block(parent, 'p', 'Henter muligheder…'); return; }
+  if (!market) { block(parent, 'p', 'Henter muligheder…'); $('overview-rows').replaceChildren(); text('overview-status', 'Henter kurser til sammenligningen…'); return; }
   const result = assessMarket(profile, principal, creditPrincipal, market);
-  renderPaymentOptions(principal);
+  const paymentResult = assessPaymentOptions(profile, principal, market);
+  renderPaymentOptions(paymentResult);
+  renderOverview(result, paymentResult);
   text('market-basis', `Vores gæld: ${money(principal)} i Totalkredit + ${money(creditPrincipal)} på friværdikontoen.`);
   text('next-notice', dateText(result.timing.notice));
   text('next-term', dateText(result.timing.term));
@@ -122,10 +168,10 @@ function renderOffers(principal, creditPrincipal) {
     'Mulighed for hurtigere afvikling': 'Hurtigere gældfri',
     'Afventer opdateret kurs': 'Kursen skal opdateres'
   };
-  const visibleCandidates = result.candidates.filter(candidate => candidate.calculation.monthlySaving >= -1000);
-  for (const candidate of visibleCandidates) {
+  const shownCandidates = visibleCandidates(result.candidates);
+  for (const candidate of shownCandidates) {
     const { bond, calculation: calc } = candidate;
-    const card = document.createElement('article'); card.className = 'panel market-offer';
+    const card = document.createElement('article'); card.className = 'panel market-offer'; card.id = `offer-${bond.isin}`;
     const heading = block(card, 'div', '', 'panel-heading');
     block(heading, 'h3', `${pct(bond.rate)} fast rente · ${Math.floor(candidate.years)} år${candidate.years % 1 ? ` og ${Math.round((candidate.years % 1) * 12)} mdr.` : ''}`);
     block(card, 'p', labels[candidate.assessment] ?? candidate.assessment, 'offer-assessment');
@@ -182,7 +228,7 @@ function renderOffers(principal, creditPrincipal) {
     block(merged, 'p', 'Vi mangler kontoens fulde vilkår og bankens boligvurdering for at afgøre, om det er en god idé.', 'hint');
     parent.append(card);
   }
-  if (!visibleCandidates.length) block(parent, 'p', result.candidates.length ? 'Ingen forslag inden for vores grænse på 1.000 kr. ekstra pr. måned.' : 'Ingen brugbare kurser fundet. Prøv at søge igen.');
+  if (!shownCandidates.length) block(parent, 'p', result.candidates.length ? 'Ingen forslag inden for vores grænse på 1.000 kr. ekstra pr. måned.' : 'Ingen brugbare kurser fundet. Prøv at søge igen.');
   const missing = $('missing-prices'); missing.replaceChildren();
   if (result.unavailable.length) {
     block(missing, 'summary', 'Flere lån, som mangler en kurs');
@@ -209,6 +255,7 @@ async function refreshMarket() {
     market = await loadPublishedMarket(); render();
     text('market-status', marketStatus());
   } catch {
+    text('overview-status', market ? marketStatus() : 'Kurserne kunne ikke indlæses. Prøv igen under forslagene.');
     text('market-status', market
       ? `Siden kunne ikke genindlæse kurserne. ${marketStatus()}`
       : 'Kursgrundlaget kunne ikke indlæses. Prøv igen.');
@@ -228,7 +275,7 @@ function render() {
     renderOffers(principal, credit);
   } catch (error) {
     for (const id of ['total-debt', 'mortgage-debt', 'credit-debt', 'bank-interest-year']) text(id, '…');
-    $('offers').replaceChildren(); $('payment-options').replaceChildren(); text('current-monthly', ''); text('status', error.message); $('status').classList.add('error');
+    $('offers').replaceChildren(); $('payment-options').replaceChildren(); $('overview-rows').replaceChildren(); text('overview-status', 'Tjek de to gældsbeløb.'); text('current-monthly', ''); text('status', error.message); $('status').classList.add('error');
   }
 }
 

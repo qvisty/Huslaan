@@ -85,3 +85,9 @@ python3 -m http.server 8000
 * [GitHub, Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
 Gennemgået 19. december 2026. Kilde, prisdato og status fremgår af data og brugerfladen.
+
+## Hurtig oversigt
+
+Afsnittet `#sammenligning` viser vores nuværende lån først og derefter de samme forslag som detaljekortene. Tabellen opdateres med de to saldi og kursfilen. Hver lånetitel linker til sit kort. På små skærme kan tabellen rulles vandret med første kolonne fastholdt. Ikoner suppleres altid af tekst.
+
+`overview.mjs` genbruger de beregnede resultater, den eksisterende tilbagebetalingstid og gældskrydset. Oversigten og kortene deler betalingsfilteret, maksimalt 1.000 kr. mere pr. måned, uden afrunding før filtrering. Ved bidragsspænd bruges den høje månedsbetaling. F-kort og afdragsfrihed står sidst. Ukendte kurser giver ingen beregnet række; gamle kurser får ingen ny tidsvurdering. Friværdikontoen fortsætter uændret og er derfor ikke med i tabellens betalinger eller gældstal.
