@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "retrievedAt": "2026-12-19",
+  "provider": "Nykredit Markets, Market Update",
+  "method": "official_report",
+  "source": "https://www.nykredit.dk/globalassets/markets/ftp/markets/dk/fixed-income/morgenrapportdk.pdf",
+  "note": "Officielle markedsreferencer, ikke lånetilbud. Beregningskursen er referenceprisen minus Totalkredits offentliggjorte kursfradrag på 0,20 kurspoint. En faktisk udbetalingskurs kan afvige. Ingen ekstra kursskæring trækkes fra i beregningen.",
+  "tariff": {
+    "validFrom": "2026-07-01",
+    "loanFeeCap": 4000,
+    "redemptionFee": 750,
+    "commissionRate": 0.0015,
+    "commissionMinimum": 150,
+    "fixedRegistrationFee": 1825,
+    "registrationRate": 0.0125,
+    "source": "https://www.totalkredit.dk/SysSiteAssets/dokumenter/privat/prisblad/prisblad--privat.pdf",
+    "note": "Den viste offentlige prisdel regnes med lånesagsgebyrets offentliggjorte maksimum. Bankens egne gebyrer, kurssikring, differencerente og tinglysning kommer særskilt. Dette er ikke et samlet tilbud."
+  },
+  "bonds": [
+    {
+      "isin": "DK0009552994",
+      "name": "4 % 2059 med afdrag",
+      "rate": 4,
+      "maxYears": 30,
+      "open": null,
+      "referencePrice": 96.21,
+      "calculationPrice": 96.01,
+      "priceKind": "Markedsreference i Nykredit Markets, side 3, Callable mortgage bonds",
+      "quoteDate": "2026-12-18",
+      "source": "https://www.nykredit.dk/globalassets/markets/ftp/markets/dk/fixed-income/morgenrapportdk.pdf#page=3",
+      "maturity": "2059-10-01",
+      "referenceOnly": true
+    },
+    {
+      "isin": "DK0009556557",
+      "name": "4 % 2049 med afdrag",
+      "rate": 4,
+      "maxYears": 20,
+      "open": null,
+      "referencePrice": 98.52,
+      "calculationPrice": 98.32,
+      "priceKind": "Handelsreference i Nykredit Markets, side 6, most traded bonds",
+      "quoteDate": "2026-12-18",
+      "source": "https://www.nykredit.dk/globalassets/markets/ftp/markets/dk/fixed-income/morgenrapportdk.pdf#page=6",
+      "maturity": "2049-10-01",
+      "referenceOnly": true
+    },
+    {
+      "isin": "DK0009553539",
+      "name": "3,5 % 2049 med afdrag",
+      "rate": 3.5,
+      "maxYears": 20,
+      "open": null,
+      "referencePrice": null,
+      "calculationPrice": null,
+      "quoteDate": null,
+      "source": "https://www.nykredit.dk/globalassets/cib/fixed-income-research/analyser/2026/03/w_uge_10_update_2026-03-02_da.pdf",
+      "referenceOnly": true
+    },
+    {
+      "isin": "DK0009553612",
+      "name": "2 % 2039 med afdrag",
+      "rate": 2,
+      "maxYears": 10,
+      "open": null,
+      "referencePrice": null,
+      "calculationPrice": null,
+      "quoteDate": null,
+      "source": "https://www.nykredit.dk/globalassets/cib/fixed-income-research/analyser/2026/03/w_uge_10_update_2026-03-02_da.pdf",
+      "referenceOnly": true
+    }
+  ],
+  "currentBondReference": {
+    "isin": "DK0009540981",
+    "price": 102.96,
+    "quoteDate": "2026-12-18",
+    "source": "https://www.nykredit.dk/globalassets/markets/ftp/markets/dk/fixed-income/morgenrapportdk.pdf#page=3",
+    "note": "Markedsreference, ikke indfrielsestilbud. Beregningen bruger kurs 100 ved rettidig opsigelse til termin, ikke opkøb til denne referencekurs."
+  }
+}
