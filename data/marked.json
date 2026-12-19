@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "retrievedAt": "2026-12-19T10:55:05.643Z",
+  "retrievedAt": "2026-12-19T10:57:19.021Z",
   "provider": "Totalkredit / Nykredit, offentlig kursservice",
   "method": "official_api",
   "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
-  "note": "Officielle markedsreferencer, ikke lånetilbud. Beregningskursen er referenceprisen minus Totalkredits offentliggjorte kursfradrag på 0,20 kurspoint. En faktisk udbetalingskurs kan afvige. Ingen ekstra kursskæring trækkes fra i beregningen.",
+  "note": "Officielle udbetalingskurser med kursfradrag allerede fratrukket. Endelig kurs og individuelle vilkår skal bekræftes.",
   "tariff": {
     "validFrom": "2026-07-01",
     "loanFeeCap": 4000,
@@ -124,7 +124,7 @@
     "note": "Markedsreference, ikke indfrielsestilbud. Beregningen bruger kurs 100 ved rettidig opsigelse til termin, ikke opkøb til denne referencekurs."
   },
   "lastSearch": {
-    "at": "2026-12-19T10:55:04.803659+00:00",
+    "at": "2026-12-19T10:57:18.198321+00:00",
     "success": true,
     "errors": []
   }
