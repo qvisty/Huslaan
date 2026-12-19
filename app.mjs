@@ -65,6 +65,7 @@ function renderPaymentOptions(principal) {
   text('current-monthly', `Vores realkredit nu: cirka ${money(result.currentMonthly)} pr. måned. Kun realkreditten sammenlignes; friværdikontoen fortsætter som nu.`);
   const range = ([low, high]) => `${num(low, 0)} til ${money(high)}`;
   for (const [kind, option] of [['cheapest', result.cheapest], ['interestOnly', result.interestOnly]]) {
+    if (option && option.monthly[1] > result.currentMonthly + 1000) continue;
     const card = block(parent, 'article', '', 'panel market-offer payment-option');
     block(card, 'p', kind === 'cheapest' ? 'Lavest beregnet betaling med afdrag' : 'Sammenlign med 30 års afdragsfrihed', 'offer-assessment');
     if (!option) { block(card, 'p', 'Mangler en aktuel kurs. Opdater mulighederne.'); continue; }
@@ -121,7 +122,8 @@ function renderOffers(principal, creditPrincipal) {
     'Mulighed for hurtigere afvikling': 'Hurtigere gældfri',
     'Afventer opdateret kurs': 'Kursen skal opdateres'
   };
-  for (const candidate of result.candidates) {
+  const visibleCandidates = result.candidates.filter(candidate => candidate.calculation.monthlySaving >= -1000);
+  for (const candidate of visibleCandidates) {
     const { bond, calculation: calc } = candidate;
     const card = document.createElement('article'); card.className = 'panel market-offer';
     const heading = block(card, 'div', '', 'panel-heading');
@@ -180,7 +182,7 @@ function renderOffers(principal, creditPrincipal) {
     block(merged, 'p', 'Vi mangler kontoens fulde vilkår og bankens boligvurdering for at afgøre, om det er en god idé.', 'hint');
     parent.append(card);
   }
-  if (!result.candidates.length) block(parent, 'p', 'Ingen brugbare kurser fundet. Prøv at søge igen.');
+  if (!visibleCandidates.length) block(parent, 'p', result.candidates.length ? 'Ingen forslag inden for vores grænse på 1.000 kr. ekstra pr. måned.' : 'Ingen brugbare kurser fundet. Prøv at søge igen.');
   const missing = $('missing-prices'); missing.replaceChildren();
   if (result.unavailable.length) {
     block(missing, 'summary', 'Flere lån, som mangler en kurs');
