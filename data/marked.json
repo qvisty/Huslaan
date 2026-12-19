@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "retrievedAt": "2026-12-19T11:24:20.961Z",
+  "retrievedAt": "2026-12-19T11:25:50.435Z",
   "provider": "Totalkredit / Nykredit, offentlig kursservice",
   "method": "official_api",
   "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
@@ -586,7 +586,7 @@
     "note": "Markedsreference, ikke indfrielsestilbud. Beregningen bruger kurs 100 ved rettidig opsigelse til termin, ikke opkøb til denne referencekurs."
   },
   "lastSearch": {
-    "at": "2026-12-19T11:24:12.635443+00:00",
+    "at": "2026-12-19T11:25:48.198058+00:00",
     "success": true,
     "errors": []
   },
