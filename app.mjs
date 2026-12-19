@@ -1,5 +1,5 @@
 import { indicativeDates } from './model.mjs';
-import { assessMarket, searchOfficial } from './market.mjs';
+import { assessMarket, searchOfficial } from './market.mjs?v=20261219-6';
 
 const $ = id => document.getElementById(id);
 const money = n => new Intl.NumberFormat('da-DK', { style: 'currency', currency: 'DKK', maximumFractionDigits: 0 }).format(n);
@@ -41,13 +41,13 @@ function renderOffers(principal, creditPrincipal) {
     const { bond, calculation: calc } = candidate;
     const card = document.createElement('article'); card.className = 'panel market-offer';
     const heading = block(card, 'div', '', 'panel-heading');
-    block(heading, 'h3', `${pct(bond.rate)} fast rente · ${num(candidate.years)} år`);
+    block(heading, 'h3', `${pct(bond.rate)} fast rente · ${Math.floor(candidate.years)} år${candidate.years % 1 ? ` og ${Math.round((candidate.years % 1) * 12)} mdr.` : ''}`);
     block(heading, 'span', bond.referenceOnly ? 'Markedsreference' : 'Officiel kurs', 'tag amber');
     block(card, 'p', candidate.assessment, 'offer-assessment');
     block(card, 'p', `Fondskode ${bond.isin} · med afdrag · kursdato ${dateText(bond.quoteDate)}`, 'hint');
     if (!candidate.fresh) block(card, 'p', 'Kursen er for gammel eller ligger frem i tiden. Tallene er kun et dateret regnegrundlag. Søg en ny kurs før vurdering.', 'market-warning');
     if (bond.referenceOnly) block(card, 'p', `Kildens referencekurs ${num(bond.referencePrice, 2)} er reduceret med prisbladets 0,20 kurspoint til beregningskurs ${num(bond.calculationPrice, 2)}. Det er ikke en tilbuds- eller kurssikringskurs. Banken skal bekræfte, at serien er åben, og tilbyde den viste løbetid.`, 'hint');
-    else block(card, 'p', `Officiel beregningskurs ${num(bond.calculationPrice, 2)}. Kilden har allerede fratrukket kursfradraget. Endelig udbetalingskurs afhænger af tidspunkt og eventuel kurssikring.`, 'hint');
+    else block(card, 'p', `Officiel beregningskurs ${num(bond.calculationPrice, 2)}. Kilden har allerede fratrukket kursfradraget. Endelig udbetalingskurs afhænger af tidspunkt og eventuel kurssikring. Banken skal bekræfte, at den viste løbetid kan tilbydes i serien.`, 'hint');
     const metrics = block(card, 'dl', '', 'offer-metrics');
     detail(metrics, 'Ny realkreditgæld før gebyrer', money(calc.newPrincipal));
     detail(metrics, 'Gældsstigning fra kurstab', money(calc.priceLoss));

@@ -36,7 +36,7 @@ export function normaliseOfficial(data, now = new Date()) {
       source: SOURCE_URL, maturity: c.maturityDate, referenceOnly: false });
   }
   if (!bonds.some(bond => bond.open && bond.calculationPrice && bond.quoteDate)) throw new Error('Kilden indeholder ingen daterede, åbne kurser.');
-  return { version: 1, retrievedAt: now.toISOString(), provider: 'Totalkredit / Nykredit, offentlig kursservice', source: SOURCE_URL, bonds, method: 'official_api' };
+  return { version: 1, retrievedAt: now.toISOString(), provider: 'Totalkredit / Nykredit, offentlig kursservice', source: SOURCE_URL, bonds, method: 'official_api', note: 'Officielle udbetalingskurser med kursfradrag allerede fratrukket. Endelig kurs og individuelle vilkår skal bekræftes.' };
 }
 
 export async function searchOfficial(fetcher = fetch, now = new Date()) {
@@ -117,7 +117,7 @@ export function assessMarket(profile, principal, creditPrincipal, market, now = 
       merged: { principalBeforeFees: mergedPrincipalBeforeFees, initialAnnualFinancingSaving: currentFinancing - mergedFinancing,
         accountAnnualFinancingChange: creditPrincipal / (bond.calculationPrice / 100) * (bond.rate + profile.realkredit.bidrag - (timing.discountQuarters ? profile.realkredit.kundekroner_sats : 0)) / 100 - creditPrincipal * profile.frivaerdikonto.rente / 100,
         minimumHomeValueAt80Pct: mergedPrincipalBeforeFees / .8 },
-      score: (fresh ? 10000000 : 0) + (!shorter ? 1000000 : 0) + budget5 });
+      score: (fresh ? 1000000000 : 0) + (budget10 > publicPricePart ? 100000000 : 0) + (!shorter ? 10000000 : 0) + years * 10000 + budget5 / 100 });
   }
   candidates.sort((a, b) => b.score - a.score);
   return { timing, candidates, unavailable, currentDebt: principal + creditPrincipal };

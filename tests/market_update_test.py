@@ -11,7 +11,7 @@ spec.loader.exec_module(updater)
 
 class ReportParserTest(unittest.TestCase):
     def setUp(self):
-        self.profile = json.loads((ROOT / 'data/marked.json').read_text())
+        self.profile = json.loads((ROOT / 'tests/fixtures/marked.json').read_text())
         self.now = dt.datetime(2026, 12, 19, tzinfo=dt.timezone.utc)
 
     def test_selects_price_columns_and_keeps_source_date(self):
