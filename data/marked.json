@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "retrievedAt": "2026-12-19T11:25:50.435Z",
+  "retrievedAt": "2026-12-19T12:22:18.490Z",
   "provider": "Totalkredit / Nykredit, offentlig kursservice",
   "method": "official_api",
   "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
@@ -586,32 +586,11 @@
     "note": "Markedsreference, ikke indfrielsestilbud. Beregningen bruger kurs 100 ved rettidig opsigelse til termin, ikke opkøb til denne referencekurs."
   },
   "lastSearch": {
-    "at": "2026-12-19T11:25:48.198058+00:00",
+    "at": "2026-12-19T12:21:56.573785+00:00",
     "success": true,
-    "errors": []
+    "errors": [
+      "Kontantlånsrenter: TimeoutError"
+    ]
   },
-  "loanProducts": [
-    {
-      "name": "F3 med afdrag",
-      "product": "F3",
-      "rate": 3.2383,
-      "maxYears": 30,
-      "variable": true,
-      "cashLoan": true,
-      "open": true,
-      "quoteDate": "2026-12-19",
-      "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
-    },
-    {
-      "name": "F5 med afdrag",
-      "product": "F5",
-      "rate": 3.3728,
-      "maxYears": 30,
-      "variable": true,
-      "cashLoan": true,
-      "open": true,
-      "quoteDate": "2026-12-19",
-      "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
-    }
-  ]
+  "loanProducts": []
 }
