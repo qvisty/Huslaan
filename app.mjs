@@ -1,4 +1,4 @@
-import { indicativeDates, simplePaymentPayback } from './model.mjs?v=20261219-11';
+import { indicativeDates, simplePaymentPayback, firstDebtCrossing } from './model.mjs?v=20261219-12';
 import { assessMarket, assessPaymentOptions } from './market.mjs?v=20261219-10';
 import { loadPublishedMarket, publishedMarketState } from './feed.mjs?v=20261219-10';
 
@@ -35,11 +35,11 @@ function detail(parent, title, content, comparison = null) {
   if (comparison) block(amount, 'small', comparison, 'metric-comparison');
   parent.append(row); return amount;
 }
+function duration(months) {
+  const years = Math.floor(months / 12), rest = months % 12;
+  return [years ? `${years} år` : '', rest ? `${rest} mdr.` : ''].filter(Boolean).join(' og ');
+}
 function paybackDetail(metrics, cost, savingsLow, savingsHigh, monthsAvailable, fresh = true) {
-  const duration = months => {
-    const years = Math.floor(months / 12), rest = months % 12;
-    return [years ? `${years} år` : '', rest ? `${rest} mdr.` : ''].filter(Boolean).join(' og ');
-  };
   if (!fresh) { detail(metrics, 'Break-even via ydelsen', 'Afventer ny kurs'); return; }
   const result = simplePaymentPayback({cost: Math.max(0, cost), savingsLow, savingsHigh, monthsAvailable});
   let label;
@@ -49,6 +49,15 @@ function paybackDetail(metrics, cost, savingsLow, savingsHigh, monthsAvailable, 
   else if (result.status === 'conditional') label = `Tidligst ${duration(result.minMonths)}`;
   else label = result.minMonths === result.maxMonths ? `Ca. ${duration(result.minMonths)}` : `Ca. ${duration(result.minMonths)} til ${duration(result.maxMonths)}`;
   detail(metrics, 'Break-even via ydelsen', label, result.status === 'no-saving' ? 'Kan ikke dækkes via lavere betaling.' : 'Kurstabet alene. Gebyrer mangler.');
+}
+function debtCrossingDetails(metrics, calculation, fresh) {
+  if (!fresh) { detail(metrics, 'Lavere restgæld efter', 'Afventer ny kurs'); return null; }
+  const crossing = firstDebtCrossing(calculation.rows);
+  if (!crossing) detail(metrics, 'Lavere restgæld efter', 'Intet kryds i lånets løbetid');
+  else detail(metrics, 'Lavere restgæld efter', crossing.months ? `Ca. ${duration(crossing.months)}` : 'Fra start', `${money(Math.abs(crossing.extraPaid))} ${crossing.extraPaid >= 0 ? 'mere' : 'mindre'} betalt indtil da.`);
+  const balance = calculation.firstBreakQuarter;
+  detail(metrics, 'Samlet økonomi i balance efter', balance === null ? 'Ikke i det beregnede forløb' : balance === 0 ? 'Fra start' : `Ca. ${duration(balance * 3)}`, 'Betalinger + restgæld. Før gebyrer og kursgevinst.');
+  return crossing;
 }
 function renderPaymentOptions(principal) {
   const parent = $('payment-options'); parent.replaceChildren();
@@ -127,7 +136,9 @@ function renderOffers(principal, creditPrincipal) {
     detail(metrics, 'Ny realkreditgæld', money(calc.newPrincipal));
     detail(metrics, 'Kurstab + gebyrer', `${money(calc.priceLoss)} + gebyrer`);
     detail(metrics, 'Restgæld efter 10 år', money(calc.newLoan[Math.min(40, calc.newLoan.length - 1)].debt), `Hvis vi beholder lånet: ${money(calc.oldLoan[Math.min(40, calc.oldLoan.length - 1)].debt)}`);
-    paybackDetail(metrics, calc.priceLoss, calc.monthlySaving, calc.monthlySaving, Math.min(calc.oldLoan.length - 1, calc.newLoan.length - 1) * 3, candidate.fresh);
+    const higherPayment = calc.monthlySaving < -.005;
+    const crossing = higherPayment ? debtCrossingDetails(metrics, calc, candidate.fresh) : null;
+    if (!higherPayment) paybackDetail(metrics, calc.priceLoss, calc.monthlySaving, calc.monthlySaving, Math.min(calc.oldLoan.length - 1, calc.newLoan.length - 1) * 3, candidate.fresh);
     block(card, 'p', 'Kurstabet er med i den nye gæld. Gebyrer mangler i gæld og betaling. Betaling før skat. Friværdikontoen fortsætter som nu.', 'hint');
     const evaluation = block(card, 'div', '', 'offer-evaluation');
     block(evaluation, 'h4', 'Vores vurdering uden kursgevinst');
@@ -141,8 +152,14 @@ function renderOffers(principal, creditPrincipal) {
       if (candidate.budget10 > 0) block(evaluation, 'p', 'Kan være relevant, hvis vi beholder lånet længere.');
     }
     const details = block(card, 'details', ''); block(details, 'summary', 'Se pris og forudsætninger');
-    block(details, 'h4', 'Tilbagebetalingstid via ydelsen');
-    block(details, 'p', 'Kurstab delt med den lavere månedsbetaling giver det viste antal måneder. Vi antager samme betalingsforskel hele tiden. Gebyrer er ikke kendt, så den samlede tid kan endnu ikke opgøres.', 'hint');
+    if (higherPayment) {
+      block(details, 'h4', 'Når restgælden krydser');
+      if (crossing) block(details, 'p', `Ved første beregnede kvartal med lavere gæld skylder vi ${money(crossing.newDebt)} mod ${money(crossing.oldDebt)} på vores nuværende lån. Forskellen er ${money(crossing.debtDifference)}`, 'hint');
+      block(details, 'p', 'Samlet balance sammenligner både de betalte ydelser og restgælden. Derfor kan den komme senere end gældskrydset. Tiderne beregnes i hele kvartaler, før ukendte gebyrer og uden fremtidig kursgevinst.', 'hint');
+    } else {
+      block(details, 'h4', 'Tilbagebetalingstid via ydelsen');
+      block(details, 'p', 'Kurstab delt med den lavere månedsbetaling giver det viste antal måneder. Vi antager samme betalingsforskel hele tiden. Gebyrer er ikke kendt, så den samlede tid kan endnu ikke opgøres.', 'hint');
+    }
     block(details, 'h4', 'Kurstab og gebyrer');
     block(details, 'p', `Kurstab: ${money(calc.priceLoss)} Hertil kommer gebyrer og andre udgifter. Tilsammen er det prisen for at skifte lån.`, 'hint');
     block(details, 'h4', 'Hvad må gebyrerne koste?');

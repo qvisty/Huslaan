@@ -116,3 +116,19 @@ export function simplePaymentPayback({cost, savingsLow, savingsHigh = savingsLow
   if (maxMonths === null || maxMonths > monthsAvailable) return {status: 'conditional', minMonths, maxMonths};
   return {status: 'estimate', minMonths, maxMonths};
 }
+
+// Første beregnede kvartal med lavere nominel gæld. Lige slutgæld på nul er ikke et kryds.
+export function firstDebtCrossing(rows) {
+  if (!Array.isArray(rows) || rows.length === 0) throw new Error('Afviklingsforløbet mangler.');
+  let previousQuarter = -1;
+  for (const row of rows) {
+    if (!Number.isInteger(row.q) || row.q <= previousQuarter) throw new Error('Kvartaler skal stå i stigende rækkefølge.');
+    previousQuarter = row.q;
+    for (const key of ['oldDebt', 'newDebt', 'oldCash', 'newCash']) finite(row[key], key);
+    if (row.newDebt < row.oldDebt - .005) return {
+      quarter: row.q, months: row.q * 3, oldDebt: row.oldDebt, newDebt: row.newDebt,
+      debtDifference: row.oldDebt - row.newDebt, extraPaid: row.newCash - row.oldCash
+    };
+  }
+  return null;
+}

@@ -51,6 +51,8 @@ Betalingsforskellen antages konstant. Ved bidragsspænd vises et tidsinterval. V
 
 Kurstab ved optagelse er ikke nødvendigvis et endeligt realiseret tab. Ved salg før udløb kan et fastforrentet lån muligvis indfries under kurs 100. Det kan dække noget eller hele den øgede nominelle gæld. Både vores nuværende 5 % lån og det nye lån kan have en sådan mulighed; begge indfrielsesbeløb skal med i en salgssammenligning. Fremtidige kurser gættes ikke. Vurderingerne markeres derfor som uden fremtidig kursgevinst. Se [Totalkredit om kurstab og senere kursgevinst](https://www.totalkredit.dk/boliglan/nyhedsoversigt/2026/11/chefanalytikerens-klumme-derfor-kan-fast-rente-vare-det-helt-rigtige-valg--trods-kurstab/).
 
+Ved højere første ydelse erstattes den simple tilbagebetalingstid med to datoer i hele kvartaler: første kvartal hvor den nye nominelle restgæld er lavere end gælden i det nuværende forløb, samt første kvartal hvor akkumulerede betalinger plus nominel restgæld er samlet i balance. Ved gældskrydset vises den ekstra betaling indtil da. Lige gæld på nul ved begge låns udløb regnes ikke som et kryds. Sammenligningen før gebyrer og fremtidig kursgevinst er ikke et endeligt banktilbud. Ved ukendt eller gammel kurs vises ingen ny tidsvurdering.
+
 ## Beregningsmodel
 
 `model.mjs` beregner kvartalsannuiteter og betalinger plus nominel restgæld. Ny realkreditgæld er `(indfrielsesbeløb + eventuel kontogæld + finansierede omkostninger − egenbetaling) / (nettokurs / 100)`. Kurstab og finansierede gebyrer tælles gennem gæld og betalinger én gang. Beløb afrundes i visningen, ikke i beregningsrækkerne.
