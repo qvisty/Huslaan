@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "dato": "2026-12-19",
+  "type": "Normaliseret eksempel pr. 1 mio. kr. i realkreditrestgæld",
+  "note": "Beløb er skaleret og afrundet. Profilen indeholder ikke de faktiske personlige saldi eller individuelle låneidentifikatorer. Satser og fondskode er bevaret. Ikke en garanti for anonymitet, da repoets ejer er offentlig.",
+  "realkredit": {
+    "restgaeld": 1000000,
+    "rente": 5,
+    "bidrag": 0.5932,
+    "restloebetid_maaneder": 303,
+    "oprindelig_loebetid_aar": 28,
+    "terminer_aarligt": 4,
+    "fondskode": "DK0009540981",
+    "afdrag": true,
+    "observation_pr_kvartal": {
+      "afdrag": 5000,
+      "rente": 12500,
+      "bidrag": 1480,
+      "kundekroner": -620,
+      "ydelse": 18350,
+      "note": "Beløbene er skaleret og afrundet til nærmeste 10 kr. De må ikke bruges til en præcis rekonstruktion af ydelsesplanen. Den oplyste kilde indeholder desuden en afrundingsforskel."
+    }
+  },
+  "frivaerdikonto": {
+    "traek": 156000,
+    "kreditmaksimum": 221000,
+    "rente": 4.19,
+    "provisionssats": 0.5,
+    "provisionsperiode_bekraeftet": false,
+    "maanedligt_afdrag": null
+  },
+  "historik": {
+    "forloeb": "Tidligere opkonvertering med gældsreduktion. Ønske om at undersøge nedkonvertering.",
+    "tidligere_rente": null,
+    "gaeldsreduktion": null,
+    "omkostninger": null
+  }
+}

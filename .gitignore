@@ -1,0 +1,15 @@
+# Private inputfiler og dokumenter må aldrig versionsstyres.
+private_data/
+private/
+uploads/
+outputs/
+*privat*
+*private*
+*.pdf
+*.jpeg
+*.jpg
+*.png
+.env*
+node_modules/
+__pycache__/
+.DS_Store
