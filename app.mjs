@@ -58,25 +58,27 @@ function renderOffers(principal, creditPrincipal) {
     const metrics = block(card, 'dl', '', 'offer-metrics');
     detail(metrics, 'Betaling pr. måned', `${money(Math.abs(calc.monthlySaving))} ${calc.monthlySaving >= 0 ? 'mindre' : 'mere'}`);
     detail(metrics, 'Ny realkreditgæld', money(calc.newPrincipal));
-    detail(metrics, 'Ekstra gæld fra kursen', money(calc.priceLoss));
-    block(card, 'p', 'Før skat og gebyrer. Friværdikontoen fortsætter som nu.', 'hint');
+    detail(metrics, 'Samlet pris for skiftet', `${money(calc.priceLoss)} + gebyrer`);
+    block(card, 'p', 'Kurstabet er med i den nye gæld. Gebyrer mangler i gæld og betaling. Betaling før skat. Friværdikontoen fortsætter som nu.', 'hint');
     const evaluation = block(card, 'div', '', 'offer-evaluation');
     block(evaluation, 'h4', 'Vores vurdering');
     if (!candidate.fresh) {
       block(evaluation, 'p', 'Vi skal have en ny kurs for at vurdere muligheden.');
     } else if (candidate.budget5 > 0) {
-      block(evaluation, 'p', `Kan være interessant over 5 år, hvis gebyrer og andre udgifter holder sig under ${money(candidate.budget5)}. Kurstabet er allerede regnet med.`);
+      block(evaluation, 'p', `Kan være interessant over 5 år, hvis gebyrer og andre udgifter holder sig under ${money(candidate.budget5)} Kurstabet er allerede regnet med.`);
       block(evaluation, 'p', candidate.shorter ? 'Vi bliver hurtigere gældfri. Tjek, at den nye betaling passer i budgettet.' : 'Bed banken om en samlet pris, før vi beslutter os.');
     } else {
       block(evaluation, 'p', 'Ser ikke fordelagtigt ud over 5 år. Den ekstra gæld vejer tungere end de lavere renter.');
       if (candidate.budget10 > 0) block(evaluation, 'p', 'Kan være relevant, hvis vi beholder lånet længere.');
     }
     const details = block(card, 'details', ''); block(details, 'summary', 'Se pris og forudsætninger');
-    block(details, 'h4', 'Hvad må skiftet koste?');
-    block(details, 'p', `Over 5 år: højst ${money(candidate.budget5)}. Over 10 år: højst ${money(candidate.budget10)}`, 'hint');
+    block(details, 'h4', 'Kurstab og gebyrer');
+    block(details, 'p', `Kurstab: ${money(calc.priceLoss)} Hertil kommer gebyrer og andre udgifter. Tilsammen er det prisen for at skifte lån.`, 'hint');
+    block(details, 'h4', 'Hvad må gebyrerne koste?');
+    block(details, 'p', `Over 5 år: højst ${money(candidate.budget5)} Over 10 år: højst ${money(candidate.budget10)}`, 'hint');
     block(details, 'p', 'Beløbene er grænser for gebyrer og andre udgifter, hvis skiftet skal gå i nul. Kurstabet er allerede regnet med. Udgifterne lægges til det nye lån. Det er ikke en besparelse.', 'hint');
-    block(details, 'p', `De kendte gebyrer er op til cirka ${money(candidate.publicPricePart)}. Bankens egne gebyrer, tinglysning, låsning af kursen og eventuelle ekstra renter kommer oveni. Banken skal oplyse den samlede pris.`, 'hint');
-    block(details, 'p', `Vi regner med vores nuværende bidrag på ${pct(profile.realkredit.bidrag)}. Hvis det bliver 0,74 %, falder grænsen over 5 år til ${money(candidate.conservativeBudget5)}. Banken skal bekræfte vores nye sats.`, 'hint');
+    block(details, 'p', `De kendte gebyrer er op til cirka ${money(candidate.publicPricePart)} Bankens egne gebyrer, tinglysning, låsning af kursen og eventuelle ekstra renter kommer oveni. Banken skal oplyse den samlede pris.`, 'hint');
+    block(details, 'p', `Vi regner med vores nuværende bidrag på ${pct(profile.realkredit.bidrag)}. Hvis det bliver 0,74 %, falder grænsen over 5 år til ${money(candidate.conservativeBudget5)} Banken skal bekræfte vores nye sats.`, 'hint');
     block(details, 'h4', 'Om kursen');
     block(details, 'p', bond.referenceOnly
       ? `Rapportens kurs er ${num(bond.referencePrice, 2)}. Efter det oplyste fradrag regner vi med ${num(bond.calculationPrice, 2)}. Banken skal bekræfte kursen og muligheden for at få lånet.`
