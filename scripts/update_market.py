@@ -11,7 +11,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = 'https://www.nykredit.dk/globalassets/markets/ftp/markets/dk/fixed-income/morgenrapportdk.pdf'
 API = 'https://gateway.api.nykredit.it/mortgage-product-and-price-overview/get-bond-products-and-prices'
-QUERY = 'bondCouponType==FIXED_RATE_COUPON_BOND;preredemptionType==FULLY_CALLABLE;danishMortgageBondType==SDO;denominationCurrency==DKK;lifeCycleStatus==AVAILABLE'
+QUERY = 'danishMortgageBondType==SDO;denominationCurrency==DKK;lifeCycleStatus==AVAILABLE'
 MONTHS = dict(zip(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], range(1, 13)))
 
 
@@ -66,6 +66,14 @@ def update():
     errors = []
     try:
         raw = download(f'{API}?{urllib.parse.urlencode({"query": QUERY, "businessDate": business_date.isoformat()})}', 'application/json;v=1')
+        data = json.loads(raw)
+        try:
+            loans = download(f'{API.replace("get-bond-products-and-prices", "get-loan-products-and-prices")}?{urllib.parse.urlencode({"query": QUERY, "businessDate": business_date.isoformat()})}', 'application/json;v=1')
+            data['loanProductsAndPrices'] = json.loads(loans).get('loanProductsAndPrices', [])
+        except Exception as error:
+            errors.append(f'Kontantlånsrenter: {type(error).__name__}')
+            data['loanProductsAndPrices'] = []
+        raw = json.dumps(data).encode('utf-8')
         command = "import fs from 'node:fs'; import {normaliseOfficial} from './market.mjs'; process.stdout.write(JSON.stringify(normaliseOfficial(JSON.parse(fs.readFileSync(0,'utf8')))));"
         result = subprocess.run(['node', '--input-type=module', '-e', command], input=raw, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, cwd=ROOT, timeout=20)
         market = dict(previous, **json.loads(result.stdout))

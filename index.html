@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://gateway.api.nykredit.it; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Vores huslån · Overblik og omlægning</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=20261219-7">
-  <script type="module" src="./app.mjs?v=20261219-8"></script>
+  <link rel="stylesheet" href="./style.css?v=20261219-9">
+  <script type="module" src="./app.mjs?v=20261219-9"></script>
 </head>
 <body>
 <a class="skip" href="#indhold">Gå til indhold</a>
@@ -27,8 +27,9 @@
   </section>
 
   <section id="forslag" class="section"><div class="section-heading"><div><p class="eyebrow">02 / OMLÆGNINGSFORSLAG</p><h2>Hvilket lån giver mening for os?</h2></div><button id="search-market" class="button primary" type="button">Opdater muligheder ↻</button></div>
-    <div class="panel market-intro"><p id="market-basis"></p><p id="market-status" class="hint" role="status" aria-live="polite">Henter kurser…</p><p class="hint">Vi søger lån med lavere fast rente. Tallene er foreløbige og bruger vores nuværende bidrag. Banken skal bekræfte den samlede pris.</p></div>
-    <div id="offers" aria-live="polite"></div>
+    <div class="panel market-intro"><p id="market-basis"></p><p id="market-status" class="hint" role="status" aria-live="polite">Henter kurser…</p><p class="hint">Vi sammenligner lavere rente, lav månedsbetaling og afdragsfrihed. Tallene er foreløbige. Banken skal bekræfte den samlede pris.</p></div>
+    <p id="current-monthly" class="comparison-intro"></p><div id="payment-options" aria-live="polite"></div>
+    <h3 class="more-options">Flere muligheder med afdrag</h3><div id="offers" aria-live="polite"></div>
     <details class="panel extra" id="missing-prices"></details>
     <details class="panel extra model-note"><summary>Sådan er tallene beregnet</summary><p class="hint">Vi sammenligner både det, vi betaler, og det, vi stadig skylder. Den ekstra gæld fra kursen er allerede med i regnestykket.</p><p id="model-timing" class="hint"></p><p class="hint">Vi bruger samme bidrag som nu og KundeKroner til udgangen af 2029. Friværdikontoen fortsætter uændret i sammenligningen.</p><p class="hint">Beregningen er før skat. Vi regner med indfrielse til kurs 100 ved rettidig opsigelse. Ekstra renter ved skift skal med i bankens pris. Vi regner ikke med fremtidige kursgevinster eller værdien af at have penge til rådighed i mellemtiden.</p><a class="text-link" href="https://www.totalkredit.dk/SysSiteAssets/dokumenter/privat/prisblad/prisblad--privat.pdf" target="_blank" rel="noopener noreferrer">Se Totalkredits priser ↗</a></details>
   </section>

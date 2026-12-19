@@ -13,7 +13,7 @@ Ingen navn, adresse, individuelt lånenummer, dokumenter eller Library reference
 ## Sådan søges muligheder
 
 1. Siden søger ved åbning og med knappen **Søg aktuelle muligheder** i den samme offentlige kursservice, som Totalkredits kurskomponent anvender. Kun et offentligt produktfilter og handelsdato sendes, aldrig gældstal.
-2. Kun fast rente, konverterbare obligationer med afdrag og lavere kupon end vores 5 % vurderes. Lukket serie, manglende kurs eller udateret kurs bliver ikke et færdigt forslag. Nye serier kan findes gennem servicen.
+2. De almindelige nedkonverteringskort bruger fortsat fast rente med afdrag og lavere kupon end vores 5 %. To ekstra sammenligninger søger 30 års løbetid: laveste beregnede startbetaling med afdrag samt Fastrente+ med 30 års afdragsfrihed. Her undersøges også F-kort og de offentliggjorte kontantlånsrenter for F3/F5. Lukkede, udaterede og gamle produkter udpeges ikke som billigst.
 3. GitHub Actions søger også på hverdage kl. 07.15 UTC samt ved kodeændringer. Først kursservice, derefter Nykredit Markets' markedsrapport. `scripts/update_market.py` bruger standardbiblioteket, Node og `pdftotext`. Kun entydige prisrækker aflæses, aldrig udstedelsesbeløb. Den automatiske kørsel gemmer `data/marked.json` og udgiver siden.
 4. Et kildeudfald bevarer det seneste markedsgrundlag med den oprindelige kursdato. `lastSearch` viser det særskilte søgeforsøg. En fejlet søgning gør ikke gamle kurser nye. Kurser over tre kalenderdage gamle eller med fremtidig dato får ingen aktuel vurdering.
 
@@ -28,6 +28,18 @@ Kortene viser ny realkreditgæld før gebyrer, kurstab, ændret betaling og et o
 Samme restløbetid bruges, hvor serien tillader det. Kortere løbetid fremhæves, fordi den højere betaling også indeholder hurtigere afdrag. Den nye bidragssats er ukendt: hovedberegningen forudsætter uændret 0,5932 %, og følsomheden ved 0,74 % vises særskilt. Dette er ikke en opfundet individuel bidragssats. KundeKroner 0,25 % regnes med til udgangen af 2029 i begge forløb, derefter ikke.
 
 Den offentlige gebyrdel bruger prisbladets maksimum for lånesagsgebyr, indfrielsesgebyr og afregningsprovision. Den er ikke en totalpris. Bankgebyrer, tinglysning, kurssikring og eventuelle ekstra renter ved skift skal også være inden for omkostningsbudgettet. Tinglysning afhænger af genbrug af faktisk registreret afgiftsgrundlag. Prisbladet og skattereglerne skal kontrolleres ved beslutning.
+
+## Lav månedsbetaling og 30 års afdragsfrihed
+
+`assessPaymentOptions` sammenligner 30 års afvikling for de fundne åbne faste annuitetsserier, F-kort, F3 og F5. Det er laveste beregnede startbetaling blandt disse muligheder, ikke et tilbud fra hele markedet eller en garanti for laveste samlede omkostning. Friværdikontoen beholdes uændret, så betalingerne vises for realkreditten alene. Gebyrer er ikke opdigtet eller lagt til disse foreløbige betalinger.
+
+Bidraget vises som et spænd fra prisbladets ejerboligsatser: fast rente 0,45 til 0,74 %, F-kort 0,50 til 0,90 %, F3 0,70 til 1,08 % og F5 0,50 til 0,88 %. Der rangeres efter den høje ende under samme beregningsvalg. Den individuelle belåningsgrad og bidragssats kendes ikke. Et rentefald eller en lavere månedlig betaling er ikke i sig selv en samlet gevinst.
+
+F-kort bruger den højeste af aktuel kuponrente og kildens aktuelle nye referencerente som et forsigtigt regnegrundlag. Det er ikke en låst rente til udbetalingsdagen. F3/F5 bruger den offentliggjorte kontantlånsrente; der opfindes hverken fondskode eller obligationskurs. Den effektive kontantlånsrente rummer obligationsfinansieringen. Variable renter fastholdes kun for at vise en beregnet afviklingsplan, ikke for at love en 5 eller 10 års besparelse. Rentestress på 2 procentpoint vises særskilt.
+
+Fuld 30 års afdragsfrihed beregnes kun på den særlige Fastrente+ serie, identificeret med `interestOnlyThreshold=P30Y`. En almindelig serie med 10 års afdragsfrihed bruges ikke som erstatning. Bidragsspændet 0,60 til 0,81 % er ejerboligsatser ved højst 60 % belåning inklusive plus-tillæg. Der lægges ikke også almindeligt afdragsfrihedstillæg på. Banken skal bekræfte boligværdi, foranstående lån, friværdikontoens pant og kreditgodkendelse. Hele hovedstolen beholdes under afdragsfriheden og forfalder i den sidste termin; refinansiering ved udløb er ikke garanteret. Udestående gæld efter 10 år og beløbet til fuld indfrielse ved udløb vises udtrykkeligt.
+
+Kilder: [prisblad](https://www.totalkredit.dk/SysSiteAssets/dokumenter/privat/prisblad/prisblad--privat.pdf), [Fastrente+ vilkår](https://www.totalkredit.dk/siteassets/dokumenter/privat/pdf/lanevilkar/totalkredits-lanevilkar-for-fastrente.pdf), [F-kort](https://www.totalkredit.dk/boliglan/valg-af-lan/lantyper/fkort/).
 
 ## Beregningsmodel
 

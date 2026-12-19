@@ -1,8 +1,8 @@
-import { compare } from './model.mjs';
+import { compare, mortgage } from './model.mjs?v=20261219-9';
 
 export const SOURCE_URL = 'https://www.totalkredit.dk/boliglan/kurser-og-priser/';
 export const API_URL = 'https://gateway.api.nykredit.it/mortgage-product-and-price-overview/get-bond-products-and-prices';
-export const API_QUERY = 'bondCouponType==FIXED_RATE_COUPON_BOND;preredemptionType==FULLY_CALLABLE;danishMortgageBondType==SDO;denominationCurrency==DKK;lifeCycleStatus==AVAILABLE';
+export const API_QUERY = 'danishMortgageBondType==SDO;denominationCurrency==DKK;lifeCycleStatus==AVAILABLE';
 
 const validNumber = value => typeof value === 'number' && Number.isFinite(value);
 export function copenhagenDate(now = new Date()) {
@@ -15,7 +15,9 @@ export function lastWeekday(now = new Date()) {
 }
 export function marketAge(quoteDate, now = new Date()) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(quoteDate ?? '')) return Infinity;
-  return (Date.parse(`${copenhagenDate(now)}T12:00:00Z`) - Date.parse(`${quoteDate}T12:00:00Z`)) / 86400000;
+  const parsed = Date.parse(`${quoteDate}T12:00:00Z`);
+  if (!Number.isFinite(parsed) || new Date(parsed).toISOString().slice(0, 10) !== quoteDate) return Infinity;
+  return (Date.parse(`${copenhagenDate(now)}T12:00:00Z`) - parsed) / 86400000;
 }
 export function normaliseOfficial(data, now = new Date()) {
   if (!Array.isArray(data?.bondProductsAndPrices)) throw new Error('Kurskildens format er ændret.');
@@ -23,27 +25,45 @@ export function normaliseOfficial(data, now = new Date()) {
   for (const raw of data.bondProductsAndPrices) {
     const c = raw.characteristics ?? {}, rate = raw.interestRateInformation?.interestRate?.percentage;
     const years = Number(/^P(\d+)Y$/.exec(c.loanTenorPeriod ?? '')?.[1]);
-    if (c.bondCouponType?.type !== 'FIXED_RATE_COUPON_BOND' || c.preredemptionType?.type !== 'FULLY_CALLABLE' || c.bondProductPaymentPatternType?.type !== 'ANNUITY' || c.denominationCurrency !== 'DKK' || !validNumber(rate) || !years || !/^DK\d{10}$/.test(raw.isinCode ?? '')) continue;
+    const pattern = c.bondProductPaymentPatternType?.type;
+    const fixed = c.bondCouponType?.type === 'FIXED_RATE_COUPON_BOND' && c.preredemptionType?.type === 'FULLY_CALLABLE';
+    const floating = c.bondCouponType?.type === 'FLOATING_RATE_COUPON_BOND' && raw.interestRateInformation?.interestReferenceType?.type === 'CITA_6M_4TH_LAST_BANKING_DAY' && raw.interestRateInformation?.interestCapFlag === false;
+    const interestOnlyYears = fixed && c.interestOnlyThreshold === 'P30Y' && pattern === 'ANNUITY_AND_INTEREST_ONLY' ? 30 : 0;
+    if ((!fixed && !floating) || (fixed && pattern !== 'ANNUITY' && !interestOnlyYears) || (floating && !['ANNUITY', 'ANNUITY_AND_INTEREST_ONLY'].includes(pattern)) || c.denominationCurrency !== 'DKK' || !validNumber(rate) || rate < 0 || !years || !/^DK\d{10}$/.test(raw.isinCode ?? '')) continue;
     const prices = raw.disbursementPriceInformation ?? {};
     const spot = prices.spotPrice, offer = prices.offerPriceWithMarkDown;
     const p = validNumber(spot?.value) && spot.value > 0 ? spot : offer;
     const price = validNumber(p?.value) && p.value > 0 && p.value < 150 ? p.value : null;
     const date = (p?.dateTime ?? '').slice(0, 10);
-    bonds.push({ isin: raw.isinCode, name: c.loanTypeDisplayName ?? `${rate} % med afdrag`, rate, maxYears: years,
+    const referenceRate = prices.currentReferenceRate?.percentage;
+    const calculationRate = floating && validNumber(referenceRate) ? Math.max(rate, referenceRate) : rate;
+    bonds.push({ isin: raw.isinCode, name: c.loanTypeDisplayName ?? `${rate} % med afdrag`, rate: calculationRate, currentRate: rate, referenceRate: validNumber(referenceRate) ? referenceRate : null, rateDate: raw.interestRateInformation?.interestRate?.dateTime?.slice(0, 10), variable: floating, interestOnlyYears, product: floating ? 'F-kort' : interestOnlyYears ? 'Fastrente+' : 'Fast rente', maxYears: years,
       open: raw.openForLoanOfferFlag === true, referencePrice: price, calculationPrice: price,
       priceKind: p === spot ? 'Officiel aktuel udbetalingskurs efter kursfradrag' : 'Officiel tilbudskurs efter kursfradrag',
       quoteDate: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null,
       source: SOURCE_URL, maturity: c.maturityDate, referenceOnly: false });
   }
   if (!bonds.some(bond => bond.open && bond.calculationPrice && bond.quoteDate)) throw new Error('Kilden indeholder ingen daterede, åbne kurser.');
-  return { version: 1, retrievedAt: now.toISOString(), provider: 'Totalkredit / Nykredit, offentlig kursservice', source: SOURCE_URL, bonds, method: 'official_api', note: 'Officielle udbetalingskurser med kursfradrag allerede fratrukket. Endelig kurs og individuelle vilkår skal bekræftes.' };
+  return { version: 1, retrievedAt: now.toISOString(), provider: 'Totalkredit / Nykredit, offentlig kursservice', source: SOURCE_URL, bonds, loanProducts: normaliseLoanProducts(data.loanProductsAndPrices ?? []), method: 'official_api', note: 'Officielle udbetalingskurser med kursfradrag allerede fratrukket. Endelig kurs og individuelle vilkår skal bekræftes.' };
+}
+
+export function normaliseLoanProducts(products) {
+  return products.filter(raw => /^F[35] med afdrag$/.test(raw.loanTypeDisplayName ?? '') && raw.loanTenorPeriod === 'P30Y' && validNumber(raw.cashInterestRate?.percentage) && raw.cashInterestRate.percentage >= 0 && /^\d{4}-\d{2}-\d{2}/.test(raw.cashInterestRate.dateTime ?? '')).map(raw => ({
+    name: raw.loanTypeDisplayName, product: raw.loanTypeDisplayName.split(' ')[0], rate: raw.cashInterestRate.percentage,
+    maxYears: 30, variable: true, cashLoan: true, open: true, quoteDate: raw.cashInterestRate.dateTime.slice(0, 10), source: SOURCE_URL
+  }));
 }
 
 export async function searchOfficial(fetcher = fetch, now = new Date()) {
   const params = new URLSearchParams({ query: API_QUERY, businessDate: lastWeekday(now) });
-  const response = await fetcher(`${API_URL}?${params}`, { headers: { Accept: 'application/json;v=1' }, credentials: 'omit', signal: AbortSignal.timeout(8000) });
-  if (!response.ok) throw new Error(`Kursservice svarede HTTP ${response.status}.`);
-  return normaliseOfficial(await response.json(), now);
+  const get = async endpoint => {
+    const response = await fetcher(`${API_URL.replace('get-bond-products-and-prices', endpoint)}?${params}`, { headers: { Accept: 'application/json;v=1' }, credentials: 'omit', signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error(`Kursservice svarede HTTP ${response.status}.`);
+    return response.json();
+  };
+  const [bonds, loans] = await Promise.allSettled([get('get-bond-products-and-prices'), get('get-loan-products-and-prices')]);
+  if (bonds.status !== 'fulfilled') throw bonds.reason;
+  return normaliseOfficial({ ...bonds.value, loanProductsAndPrices: loans.status === 'fulfilled' ? loans.value.loanProductsAndPrices : [] }, now);
 }
 
 export function modelTiming(profile, now = new Date()) {
@@ -95,7 +115,7 @@ export function assessMarket(profile, principal, creditPrincipal, market, now = 
   const timing = modelTiming(profile, now);
   const candidates = [], unavailable = [];
   for (const bond of market.bonds ?? []) {
-    if (!validNumber(bond.rate) || bond.rate >= profile.realkredit.rente || ![10, 15, 20, 25, 30].includes(bond.maxYears) || bond.open === false) continue;
+    if (bond.variable || bond.interestOnlyYears || !validNumber(bond.rate) || bond.rate >= profile.realkredit.rente || ![10, 15, 20, 25, 30].includes(bond.maxYears) || bond.open === false) continue;
     if (!validNumber(bond.calculationPrice) || bond.calculationPrice <= 0 || bond.calculationPrice > 100 || !bond.quoteDate) { unavailable.push(bond); continue; }
     const calculation = mortgageComparison(profile, principal, bond, timing);
     const years = Math.min(timing.quarters, bond.maxYears * 4) / 4;
@@ -121,4 +141,37 @@ export function assessMarket(profile, principal, creditPrincipal, market, now = 
   }
   candidates.sort((a, b) => b.score - a.score);
   return { timing, candidates, unavailable, currentDebt: principal + creditPrincipal };
+}
+
+
+// Samme prisbladsintervaller for alle undersøgte lånetyper. Individuelt bidrag kendes ikke.
+const contributionBands = {
+  'Fast rente': [.45, .74], 'F-kort': [.50, .90], F3: [.70, 1.08], F5: [.50, .88], 'Fastrente+': [.60, .81]
+};
+export function assessPaymentOptions(profile, principal, market, now = new Date()) {
+  const timing = modelTiming(profile, now), loan = profile.realkredit;
+  const currentRows = mortgage({principal, rate: loan.rente, contribution: loan.bidrag, quarters: timing.quarters, discount: loan.kundekroner_sats, discountQuarters: timing.discountQuarters});
+  const options = [];
+  for (const product of [...(market.bonds ?? []), ...(market.loanProducts ?? [])]) {
+    const age = marketAge(product.quoteDate, now);
+    if (product.open !== true || product.maxYears !== 30 || age < 0 || age > 3 || !validNumber(product.rate) || product.rate < 0) continue;
+    if (product.variable && product.rateDate && (marketAge(product.rateDate, now) < 0 || marketAge(product.rateDate, now) > 3)) continue;
+    const interestOnly = product.interestOnlyYears === 30;
+    if (product.interestOnlyYears && !interestOnly) continue;
+    const type = product.product ?? (interestOnly ? 'Fastrente+' : 'Fast rente');
+    const band = contributionBands[type];
+    if (!band || (!product.cashLoan && (!validNumber(product.calculationPrice) || product.calculationPrice <= 0 || product.calculationPrice > (product.variable ? 150 : 100)))) continue;
+    const newPrincipal = product.cashLoan ? principal : principal / (product.calculationPrice / 100);
+    const rows = band.map(contribution => mortgage({principal: newPrincipal, rate: product.rate, contribution, quarters: 120, interestOnly, discount: loan.kundekroner_sats, discountQuarters: timing.discountQuarters}));
+    const monthly = rows.map(r => r[1].payment / 3);
+    const stressed = mortgage({principal: newPrincipal, rate: product.rate + 2, contribution: band[1], quarters: 120, interestOnly, discount: loan.kundekroner_sats, discountQuarters: timing.discountQuarters});
+    options.push({ product, type, interestOnly, contributionBand: band, monthly, currentMonthly: currentRows[1].payment / 3,
+      newPrincipal, priceLoss: newPrincipal - principal, debtAfter10: rows[0][40].debt,
+      finalRepayment: interestOnly ? newPrincipal : 0, minimumHomeValue: interestOnly ? newPrincipal / .6 : newPrincipal / .8,
+      stressedMonthly: stressed[1].payment / 3 });
+  }
+  const amortising = options.filter(p => !p.interestOnly).sort((a,b) => a.monthly[1] - b.monthly[1]);
+  const withoutPayments = options.filter(p => p.interestOnly).sort((a,b) => a.monthly[1] - b.monthly[1]);
+  return { currentMonthly: currentRows[1].payment / 3, cheapest: amortising[0] ?? null, interestOnly: withoutPayments[0] ?? null,
+    compared: [...new Set(amortising.map(p => p.type))], timing };
 }

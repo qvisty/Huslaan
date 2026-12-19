@@ -11,7 +11,8 @@ export function annuity(principal, annualRate, quarters) {
   return rate ? principal * rate / -Math.expm1(-quarters * Math.log1p(rate)) : principal / quarters;
 }
 
-export function mortgage({ principal, rate, contribution, quarters, tax = 0, discount = 0, discountQuarters = 0 }) {
+export function mortgage({ principal, rate, contribution, quarters, tax = 0, discount = 0, discountQuarters = 0, interestOnly = false }) {
+  if (typeof interestOnly !== 'boolean') throw new Error('Afdragsfrihed skal være ja eller nej.');
   finite(contribution, 'Bidrag', 0, 20); finite(tax, 'Skatteværdi', 0, 60);
   finite(discount, 'Bidragsrabat', 0, 20); finite(discountQuarters, 'Rabatperiode', 0, 160);
   const payment = annuity(principal, rate, quarters);
@@ -19,7 +20,7 @@ export function mortgage({ principal, rate, contribution, quarters, tax = 0, dis
   let debt = principal, cash = 0, net = 0;
   for (let q = 1; q <= quarters; q++) {
     const interest = debt * rate / 400;
-    const principalPaid = Math.min(debt, Math.max(0, payment - interest));
+    const principalPaid = interestOnly ? (q === quarters ? debt : 0) : Math.min(debt, Math.max(0, payment - interest));
     const grossContribution = debt * contribution / 400;
     const rebate = q <= discountQuarters ? debt * discount / 400 : 0;
     const netContribution = Math.max(0, grossContribution - rebate);
@@ -72,7 +73,7 @@ export function compare(input, mergeBank = false) {
   const newPrincipal = proceeds / (offer.price / 100);
   const horizon = Math.max(current.quarters, offer.quarters);
   const oldLoan = mortgage({ ...current, tax });
-  const newLoan = mortgage({ principal: newPrincipal, rate: offer.rate, contribution: offer.contribution, quarters: offer.quarters, tax, discount: offer.discount, discountQuarters: offer.discountQuarters });
+  const newLoan = mortgage({ principal: newPrincipal, rate: offer.rate, contribution: offer.contribution, quarters: offer.quarters, tax, discount: offer.discount, discountQuarters: offer.discountQuarters, interestOnly: offer.interestOnly ?? false });
   const oldBank = bank({ ...credit, tax }, horizon);
   const newBank = mergeBank ? bank({ principal: 0, rate: 0 }, horizon) : oldBank;
   const rows = [];

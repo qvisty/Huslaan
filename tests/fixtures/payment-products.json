@@ -1,0 +1,336 @@
+{
+  "bondProductsAndPrices": [
+    {
+      "isinCode": "DK0009555823",
+      "openForLoanOfferFlag": true,
+      "interestRateInformation": {
+        "interestRate": {
+          "percentage": 2.5063,
+          "dateTime": "2026-12-19T06:00:08.635805"
+        },
+        "interestReferenceType": {
+          "type": "CITA_6M_4TH_LAST_BANKING_DAY",
+          "displayName": "Cita 6M, fixing 4. sidste bankdag"
+        },
+        "interestMarginRate": 0.5,
+        "interestCapFlag": false
+      },
+      "characteristics": {
+        "danishMortgageBondType": {
+          "type": "SDO",
+          "displayName": "Særligt Dækkede Obligationer"
+        },
+        "loanTypeDisplayName": "Aktuel rente 2,5063%, refinansiering 01-01-2030",
+        "bondCouponType": {
+          "type": "FLOATING_RATE_COUPON_BOND",
+          "displayName": "Variabel rente"
+        },
+        "denominationCurrency": "DKK",
+        "redemptionRate": 100,
+        "loanTenorPeriod": "P30Y",
+        "bondCapitalCentre": "H",
+        "maturityDate": "2030-01-01",
+        "bondProductPaymentPatternType": {
+          "type": "ANNUITY_AND_INTEREST_ONLY",
+          "displayName": "Annuitet med mulighed for afdragsfrihed"
+        },
+        "preredemptionType": {
+          "type": "NOT_CALLABLE",
+          "displayName": "Inkonverterbar"
+        },
+        "interestPaymentDate": "--01-01",
+        "issuerAssociation": "NYK",
+        "greenBondFlag": false
+      },
+      "disbursementPriceInformation": {
+        "currentReferenceRate": {
+          "percentage": 3.0217,
+          "dateTime": "2026-12-19T06:00:08.635805"
+        },
+        "offerPrice": {
+          "value": 99.853,
+          "dateTime": "2026-12-19T00:00:00"
+        },
+        "offerPriceWithMarkDown": {
+          "value": 99.653,
+          "dateTime": "2026-12-19T00:00:00"
+        },
+        "spotPrice": {
+          "value": 99.65,
+          "dateTime": "2026-12-19T12:16:01"
+        },
+        "yieldToMaturity": {
+          "percentage": 2.652766112695759,
+          "dateTime": "2026-12-17T20:56:35.911498"
+        },
+        "adjustedDuration": {
+          "value": -0.0022806460115987,
+          "dateTime": "2026-12-17T20:56:35.911498"
+        },
+        "fixedPriceForwardMargin2w": {
+          "value": 0.05,
+          "dateTime": "2026-12-19T07:00:41"
+        },
+        "fixedPriceForwardMargin1m": {
+          "value": 0.15,
+          "dateTime": "2026-12-19T07:00:20"
+        },
+        "fixedPriceForwardMargin3m": {
+          "value": 0.4,
+          "dateTime": "2026-12-19T07:00:12"
+        }
+      }
+    },
+    {
+      "isinCode": "DK0009552994",
+      "openForLoanOfferFlag": true,
+      "interestRateInformation": {
+        "interestRate": {
+          "percentage": 4,
+          "dateTime": "2026-12-19T06:00:12.297407"
+        },
+        "interestCapFlag": false
+      },
+      "characteristics": {
+        "danishMortgageBondType": {
+          "type": "SDO",
+          "displayName": "Særligt Dækkede Obligationer"
+        },
+        "loanTypeDisplayName": "4% 2059 med afdrag",
+        "bondCouponType": {
+          "type": "FIXED_RATE_COUPON_BOND",
+          "displayName": "Fast rente"
+        },
+        "denominationCurrency": "DKK",
+        "redemptionRate": 100,
+        "loanTenorPeriod": "P30Y",
+        "bondCapitalCentre": "E",
+        "maturityDate": "2059-10-01",
+        "bondProductPaymentPatternType": {
+          "type": "ANNUITY",
+          "displayName": "Annuitet"
+        },
+        "preredemptionType": {
+          "type": "FULLY_CALLABLE",
+          "displayName": "Konverterbar"
+        },
+        "interestPaymentDate": "--01-01",
+        "issuerAssociation": "NYK",
+        "greenBondFlag": false
+      },
+      "disbursementPriceInformation": {
+        "offerPrice": {
+          "value": 96.33,
+          "dateTime": "2026-12-19T00:00:00"
+        },
+        "offerPriceWithMarkDown": {
+          "value": 96.13,
+          "dateTime": "2026-12-19T00:00:00"
+        },
+        "spotPrice": {
+          "value": 95.87,
+          "dateTime": "2026-12-19T12:11:00"
+        },
+        "yieldToMaturity": {
+          "percentage": 4.386838588951059,
+          "dateTime": "2026-12-17T20:56:35.911498"
+        },
+        "adjustedDuration": {
+          "value": 6.17192813856235,
+          "dateTime": "2026-12-17T20:56:35.911498"
+        },
+        "fixedPriceForwardMargin2w": {
+          "value": 0.12,
+          "dateTime": "2026-12-19T07:00:10"
+        },
+        "fixedPriceForwardMargin1m": {
+          "value": 0.22,
+          "dateTime": "2026-12-19T07:00:19"
+        },
+        "fixedPriceForwardMargin3m": {
+          "value": 0.67,
+          "dateTime": "2026-12-19T07:00:36"
+        }
+      }
+    },
+    {
+      "isinCode": "DK0009553026",
+      "openForLoanOfferFlag": true,
+      "interestRateInformation": {
+        "interestRate": {
+          "percentage": 4,
+          "dateTime": "2026-12-19T06:00:26.495358"
+        },
+        "interestCapFlag": false
+      },
+      "characteristics": {
+        "danishMortgageBondType": {
+          "type": "SDO",
+          "displayName": "Særligt Dækkede Obligationer"
+        },
+        "loanTypeDisplayName": "4% 2059 med op til 10 års afdragsfrihed",
+        "bondCouponType": {
+          "type": "FIXED_RATE_COUPON_BOND",
+          "displayName": "Fast rente"
+        },
+        "denominationCurrency": "DKK",
+        "redemptionRate": 100,
+        "loanTenorPeriod": "P30Y",
+        "bondCapitalCentre": "E",
+        "maturityDate": "2059-10-01",
+        "bondProductPaymentPatternType": {
+          "type": "ANNUITY_AND_INTEREST_ONLY",
+          "displayName": "Annuitet med mulighed for afdragsfrihed"
+        },
+        "preredemptionType": {
+          "type": "FULLY_CALLABLE",
+          "displayName": "Konverterbar"
+        },
+        "interestPaymentDate": "--01-01",
+        "issuerAssociation": "NYK",
+        "greenBondFlag": false
+      },
+      "disbursementPriceInformation": {
+        "offerPrice": {
+          "value": 95.011,
+          "dateTime": "2026-12-19T00:00:00"
+        },
+        "offerPriceWithMarkDown": {
+          "value": 94.811,
+          "dateTime": "2026-12-19T00:00:00"
+        },
+        "spotPrice": {
+          "value": 94.51,
+          "dateTime": "2026-12-19T12:11:02"
+        },
+        "yieldToMaturity": {
+          "percentage": 4.446992520519544,
+          "dateTime": "2026-12-17T20:56:35.911498"
+        },
+        "adjustedDuration": {
+          "value": 6.898190286315469,
+          "dateTime": "2026-12-17T20:56:35.911498"
+        },
+        "fixedPriceForwardMargin2w": {
+          "value": 0.11,
+          "dateTime": "2026-12-19T07:00:24"
+        },
+        "fixedPriceForwardMargin1m": {
+          "value": 0.21,
+          "dateTime": "2026-12-19T07:00:25"
+        },
+        "fixedPriceForwardMargin3m": {
+          "value": 0.66,
+          "dateTime": "2026-12-19T07:00:07"
+        }
+      }
+    },
+    {
+      "isinCode": "DK0009553109",
+      "openForLoanOfferFlag": true,
+      "interestRateInformation": {
+        "interestRate": {
+          "percentage": 4,
+          "dateTime": "2026-12-19T06:00:29.986618"
+        },
+        "interestCapFlag": false
+      },
+      "characteristics": {
+        "danishMortgageBondType": {
+          "type": "SDO",
+          "displayName": "Særligt Dækkede Obligationer"
+        },
+        "loanTypeDisplayName": "4% 2059 med op til 30 års afdragsfrihed",
+        "bondCouponType": {
+          "type": "FIXED_RATE_COUPON_BOND",
+          "displayName": "Fast rente"
+        },
+        "denominationCurrency": "DKK",
+        "redemptionRate": 100,
+        "loanTenorPeriod": "P30Y",
+        "interestOnlyThreshold": "P30Y",
+        "bondCapitalCentre": "E",
+        "maturityDate": "2059-10-01",
+        "bondProductPaymentPatternType": {
+          "type": "ANNUITY_AND_INTEREST_ONLY",
+          "displayName": "Annuitet med mulighed for afdragsfrihed"
+        },
+        "preredemptionType": {
+          "type": "FULLY_CALLABLE",
+          "displayName": "Konverterbar"
+        },
+        "interestPaymentDate": "--01-01",
+        "issuerAssociation": "NYK",
+        "greenBondFlag": false
+      },
+      "disbursementPriceInformation": {
+        "offerPrice": {
+          "value": 93.21,
+          "dateTime": "2026-12-19T00:00:00"
+        },
+        "offerPriceWithMarkDown": {
+          "value": 93.01,
+          "dateTime": "2026-12-19T00:00:00"
+        },
+        "spotPrice": {
+          "value": 92.64,
+          "dateTime": "2026-12-19T12:17:01"
+        },
+        "yieldToMaturity": {
+          "percentage": 4.490584172815959,
+          "dateTime": "2026-12-17T20:56:35.911498"
+        },
+        "adjustedDuration": {
+          "value": 8.081730089034949,
+          "dateTime": "2026-12-17T20:56:35.911498"
+        },
+        "fixedPriceForwardMargin2w": {
+          "value": 0.09,
+          "dateTime": "2026-12-19T07:00:36"
+        },
+        "fixedPriceForwardMargin1m": {
+          "value": 0.24,
+          "dateTime": "2026-12-19T07:00:31"
+        },
+        "fixedPriceForwardMargin3m": {
+          "value": 0.64,
+          "dateTime": "2026-12-19T07:00:05"
+        }
+      }
+    }
+  ],
+  "loanProductsAndPrices": [
+    {
+      "loanTenorPeriod": "P30Y",
+      "loanTypeDisplayName": "F3 med afdrag",
+      "cashInterestRate": {
+        "percentage": 3.2383,
+        "dateTime": "2026-12-19T06:00:03.282666"
+      }
+    },
+    {
+      "loanTenorPeriod": "P30Y",
+      "loanTypeDisplayName": "F3 med op til 10 års afdragsfrihed",
+      "cashInterestRate": {
+        "percentage": 3.2125,
+        "dateTime": "2026-12-19T06:00:03.525884"
+      }
+    },
+    {
+      "loanTenorPeriod": "P30Y",
+      "loanTypeDisplayName": "F5 med afdrag",
+      "cashInterestRate": {
+        "percentage": 3.3728,
+        "dateTime": "2026-12-19T06:00:03.947538"
+      }
+    },
+    {
+      "loanTenorPeriod": "P30Y",
+      "loanTypeDisplayName": "F5 med op til 10 års afdragsfrihed",
+      "cashInterestRate": {
+        "percentage": 3.3503,
+        "dateTime": "2026-12-19T06:00:04.316176"
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
-import { indicativeDates } from './model.mjs';
-import { assessMarket, searchOfficial } from './market.mjs?v=20261219-7';
+import { indicativeDates } from './model.mjs?v=20261219-9';
+import { assessMarket, assessPaymentOptions, searchOfficial } from './market.mjs?v=20261219-9';
 
 const $ = id => document.getElementById(id);
 const money = n => new Intl.NumberFormat('da-DK', { style: 'currency', currency: 'DKK', maximumFractionDigits: 0 }).format(n);
@@ -31,10 +31,54 @@ function detail(parent, title, content) {
   const row = document.createElement('div'); row.className = 'offer-detail';
   block(row, 'dt', title); block(row, 'dd', content); parent.append(row);
 }
+function renderPaymentOptions(principal) {
+  const parent = $('payment-options'); parent.replaceChildren();
+  const result = assessPaymentOptions(profile, principal, market);
+  text('current-monthly', `Vores realkredit nu: cirka ${money(result.currentMonthly)} pr. måned. Kun realkreditten sammenlignes; friværdikontoen fortsætter som nu.`);
+  const range = ([low, high]) => `${num(low, 0)} til ${money(high)}`;
+  for (const [kind, option] of [['cheapest', result.cheapest], ['interestOnly', result.interestOnly]]) {
+    const card = block(parent, 'article', '', 'panel market-offer payment-option');
+    block(card, 'p', kind === 'cheapest' ? 'Lavest beregnet betaling med afdrag' : 'Sammenlign med 30 års afdragsfrihed', 'offer-assessment');
+    if (!option) { block(card, 'p', 'Mangler en aktuel kurs. Opdater mulighederne.'); continue; }
+    block(card, 'h3', `${option.type} · 30 år · ${option.interestOnly ? 'uden afdrag' : 'med afdrag'}`);
+    block(card, 'p', `${option.product.variable ? 'Variabel rente' : `${pct(option.product.rate)} fast rente`} · ${dateText(option.product.quoteDate)}`, 'hint quote-line');
+    const metrics = block(card, 'dl', '', 'offer-metrics');
+    detail(metrics, 'Betaling pr. måned', range(option.monthly));
+    if (option.monthly[1] <= option.currentMonthly) detail(metrics, 'Mindre end nu pr. måned', range([option.currentMonthly - option.monthly[1], option.currentMonthly - option.monthly[0]]));
+    else block(card, 'p', 'Betalingen kan ligge over vores nuværende betaling.', 'hint');
+    detail(metrics, 'Ny realkreditgæld', money(option.newPrincipal));
+    detail(metrics, 'Samlet pris for skiftet', option.priceLoss >= 0 ? `${money(option.priceLoss)} + gebyrer` : `Gebyrer minus ${money(-option.priceLoss)} i kursgevinst`);
+    detail(metrics, 'Restgæld efter 10 år', money(option.debtAfter10));
+    block(card, 'p', 'Overslag før skat og gebyrer. Spændet afhænger af bankens bidragssats.', 'hint');
+    const evaluation = block(card, 'div', '', 'offer-evaluation');
+    block(evaluation, 'h4', 'Det skal vi vide');
+    if (option.interestOnly) {
+      block(evaluation, 'p', `Vi afdrager ikke. Ved udløb skal cirka ${money(option.finalRepayment)} stadig betales tilbage.`);
+      block(evaluation, 'p', `Kræver en boligværdi på mindst cirka ${money(option.minimumHomeValue)} før gebyrer. Banken skal også tjekke friværdikontoens pant.`);
+    } else {
+      block(evaluation, 'p', 'Laveste beregnede startbetaling blandt de fundne lån. Ny løbetid på 30 år betyder, at vi betaler af længere end nu.');
+      if (option.product.variable) block(evaluation, 'p', 'Renten kan stige. Lav betaling nu er ikke en garanti for den billigste løsning samlet.');
+    }
+    const details = block(card, 'details', ''); block(details, 'summary', 'Se beregning og vilkår');
+    block(details, 'p', `Beregnet rente: ${pct(option.product.rate)}. Bidrag: ${pct(option.contributionBand[0])} til ${pct(option.contributionBand[1])} fra Totalkredits prisblad. Vores endelige sats kendes ikke. KundeKroner er med til udgangen af 2029.`, 'hint');
+    if (kind === 'cheapest') block(details, 'p', `Sammenlignet med 30 års løbetid og samme gæld: ${result.compared.join(', ')}. Vi vælger den laveste startbetaling ved den høje ende af de viste bidragsspænd. Det er ikke et tilbud fra hele markedet.`, 'hint');
+    if (option.product.variable) {
+      block(details, 'p', `Hvis renten var 2 procentpoint højere fra start, ville betalingen være cirka ${money(option.stressedMonthly)} pr. måned ved den høje bidragssats. Fremtidige betalinger er ikke beregnet som en sikker besparelse.`, 'hint');
+      if (option.product.referenceRate !== null && option.product.referenceRate !== undefined) block(details, 'p', 'For F-kort bruger vi den højeste af den aktuelle rente og dagens nye referencerente. Det er et forsigtigt regnegrundlag, ikke en låst rente til udbetalingsdagen.', 'hint');
+    }
+    if (option.interestOnly) block(details, 'p', 'Fastrente+ kræver, at realkreditgælden og eventuelle foranstående lån ligger under 60 % af boligens værdi for fuld afdragsfrihed. Banken skal godkende boligværdi, sikkerhed og lånet. Gælden skal indfries i sidste termin; nyt lån er ikke garanteret.', 'hint');
+    else block(details, 'p', 'Planen afvikler realkreditgælden over 30 år. Gebyrer lagt ind i lånet vil øge både gæld og betaling.', 'hint');
+    if (option.product.isin) block(details, 'p', `Fondskode: ${option.product.isin}`, 'hint');
+    external(details, 'Se kurskilde ↗', option.product.source);
+    parent.append(card);
+  }
+}
+
 function renderOffers(principal, creditPrincipal) {
   const parent = $('offers'); parent.replaceChildren();
   if (!market) { block(parent, 'p', 'Henter muligheder…'); return; }
   const result = assessMarket(profile, principal, creditPrincipal, market);
+  renderPaymentOptions(principal);
   text('market-basis', `Vores gæld: ${money(principal)} i Totalkredit + ${money(creditPrincipal)} på friværdikontoen.`);
   text('next-notice', dateText(result.timing.notice));
   text('next-term', dateText(result.timing.term));
@@ -131,7 +175,7 @@ function render() {
     renderOffers(principal, credit);
   } catch (error) {
     for (const id of ['total-debt', 'mortgage-debt', 'credit-debt', 'bank-interest-year']) text(id, '…');
-    $('offers').replaceChildren(); text('status', error.message); $('status').classList.add('error');
+    $('offers').replaceChildren(); $('payment-options').replaceChildren(); text('current-monthly', ''); text('status', error.message); $('status').classList.add('error');
   }
 }
 
