@@ -43,15 +43,27 @@ Fuld 30 års afdragsfrihed beregnes kun på den særlige Fastrente+ serie, ident
 
 Kilder: [prisblad](https://www.totalkredit.dk/SysSiteAssets/dokumenter/privat/prisblad/prisblad--privat.pdf), [Fastrente+ vilkår](https://www.totalkredit.dk/siteassets/dokumenter/privat/pdf/lanevilkar/totalkredits-lanevilkar-for-fastrente.pdf), [F-kort](https://www.totalkredit.dk/boliglan/valg-af-lan/lantyper/fkort/).
 
-## Simpel break-even via ydelsen og senere salg
+## Fælles balance og salg efter 5 eller 10 år
 
-Feltet **Break-even via ydelsen** viser kurstabet delt med den positive månedlige betalingsforskel, rundet op til hele måneder. De samlede gebyrer kendes endnu ikke, så feltet er udtrykkeligt kun for kurstabet. Det er ikke en færdig tilbagebetalingstid for alle omkostninger. Gebyrer finansieret i lånet påvirker både gæld og betaling og skal med, når et konkret tilbud foreligger.
+Alle viste lån bruger nu samme første balancepunkt: akkumulerede betalinger plus nominel restgæld på det nye lån er højst det samme som på det nuværende lån. Beregningen sker i hele kvartaler fra det beskrevne skiftetidspunkt, før skat, ukendte gebyrer, tidsværdien af penge og fremtidig kursgevinst. Det første balancepunkt er ikke et løfte om, at fordelen fortsætter ved alle senere horisonter. Ved bidragsspænd vises intervallet fra begge beregninger. Hvis kun den ene når balance, vises den tidligste tid som betinget. Variable renter fastholdes alene som et scenarie.
 
-Betalingsforskellen antages konstant. Ved bidragsspænd vises et tidsinterval. Ved højere betaling vises intet nulpunkt via ydelsen, og tider ud over de to låns fælles løbetid udpeges ikke som et muligt nulpunkt. Hvis betalingsforskellen kun er positiv i en del af spændet, vises den tidligste beregnede tid som betinget. Den simple tid er et budgettal, ikke en samlet gevinst: udskudte afdrag, gælden bagefter, skat, ændret rente og bidrag kan ændre økonomien. Den øvrige 5/10 års vurdering bruger fortsat betalinger plus nominel restgæld.
+Ved højere første ydelse vises også første kvartal med lavere nominel gæld og de ekstra betalte ydelser indtil da. Lige slutgæld på nul tæller ikke som et gældskryds. Den tidligere hjælper `simplePaymentPayback` er bevaret i modellen, men den bruges ikke til de viste balancepunkter.
 
-Kurstab ved optagelse er ikke nødvendigvis et endeligt realiseret tab. Ved salg før udløb kan et fastforrentet lån muligvis indfries under kurs 100. Det kan dække noget eller hele den øgede nominelle gæld. Både vores nuværende 5 % lån og det nye lån kan have en sådan mulighed; begge indfrielsesbeløb skal med i en salgssammenligning. Fremtidige kurser gættes ikke. Vurderingerne markeres derfor som uden fremtidig kursgevinst. Se [Totalkredit om kurstab og senere kursgevinst](https://www.totalkredit.dk/boliglan/nyhedsoversigt/2026/11/chefanalytikerens-klumme-derfor-kan-fast-rente-vare-det-helt-rigtige-valg--trods-kurstab/).
+Salgstabellen har faste knapper for 5 og 10 år. Den viser betalinger, nominel gæld, summen og forskellen fra at beholde lånet. Gælden sættes til kurs 100 som sammenligningsgrundlag; faktiske fremtidige indfrielseskurser og salgsudgifter kendes ikke. Et fastforrentet lån kan eventuelt indfries under kurs 100. Muligheden gælder både det nuværende og det nye lån. Friværdikontoen fortsætter uændret og er derfor udeladt af begge forløb her.
 
-Ved højere første ydelse erstattes den simple tilbagebetalingstid med to datoer i hele kvartaler: første kvartal hvor den nye nominelle restgæld er lavere end gælden i det nuværende forløb, samt første kvartal hvor akkumulerede betalinger plus nominel restgæld er samlet i balance. Ved gældskrydset vises den ekstra betaling indtil da. Lige gæld på nul ved begge låns udløb regnes ikke som et kryds. Sammenligningen før gebyrer og fremtidig kursgevinst er ikke et endeligt banktilbud. Ved ukendt eller gammel kurs vises ingen ny tidsvurdering.
+## Fremhævelser og kontoafdrag
+
+Tre fremhævelser vælges blandt de viste, aktuelle muligheder og nuværende lån: laveste startbetaling ved den høje ende af bidragsspændet, laveste nominelle realkreditgæld efter 10 år og laveste sum af betalinger og gæld efter 10 år blandt lån med fast rente. Den sidste sammenligning bruger den høje omkostning i et eventuelt spænd. De er ikke personlige banktilbud eller en rangering af hele markedet.
+
+Kontoscenariet bruger hvert kvartals lavere realkreditbetaling, fordelt på tre måneder, til ekstra afdrag på den oplyste kontogæld. De sparede kontorenter genbruges til yderligere afdrag. Kontorenten holdes på den oplyste 4,19 %, renter betales løbende, og vi antager ingen andre kontoafdrag. Provision følger den uændrede kreditramme og regnes ikke som en besparelse, selv efter gældfrihed. Beregningen stopper ved det nuværende realkreditlåns udløb. Renteændringer, skat, ukendte bankvilkår og omlægningsgebyrer kan ændre resultatet. Siden kræver fortsat kun de to saldoindtastninger.
+
+## Robust kursopdatering og offentlig historik
+
+Opdateringen fletter hver obligationsserie og kontantlånsrente separat. Manglende, ugyldige, fremtidige eller ældre observationer erstatter ikke den seneste brugbare observation. Gemte kurser beholder deres oprindelige kursdato og markeres `retained`. En rapport genåbner ikke en kendt lukket serie. Kursernes alder kontrolleres fortsat, så genbrug ikke gør en gammel kurs aktuel.
+
+`retrievedAt` flyttes kun ved mindst én accepteret observation; `lastSearch` viser også delvis succes og antal gemte kurser. Hver accepteret observation har `lastConfirmedAt`. Ved en helt fejlet søgning ændres ingen kursdato. En endelig bankkontrol af kurs, rente, løbetid og åbning er stadig nødvendig.
+
+`data/marked.json.history` indeholder højst 180 forskellige snapshots af offentlige kurser, renter, kilder og datoer. Identiske observationer tilføjes ikke igen. Første observation kan være den allerede gemte kursfil, med dens oprindelige hentetid. Historikken indeholder ingen profil eller saldo. Browseren kan regne ændringen i kurstab og første ydelse med den aktuelt indtastede gæld, men lagrer og sender ikke den gæld. Skift mellem en referencekurs og en officiel beregningskurs vises som kildeskift, ikke som markedsbevægelse.
 
 ## Beregningsmodel
 
@@ -90,4 +102,6 @@ Gennemgået 19. december 2026. Kilde, prisdato og status fremgår af data og bru
 
 Afsnittet `#sammenligning` viser vores nuværende lån først og derefter de samme forslag som detaljekortene. Tabellen opdateres med de to saldi og kursfilen. Hver lånetitel linker til sit kort. På små skærme kan tabellen rulles vandret med første kolonne fastholdt. Ikoner suppleres altid af tekst.
 
-`overview.mjs` genbruger de beregnede resultater, den eksisterende tilbagebetalingstid og gældskrydset. Oversigten og kortene deler betalingsfilteret, maksimalt 1.000 kr. mere pr. måned, uden afrunding før filtrering. Ved bidragsspænd bruges den høje månedsbetaling. F-kort og afdragsfrihed står sidst. Ukendte kurser giver ingen beregnet række; gamle kurser får ingen ny tidsvurdering. Friværdikontoen fortsætter uændret og er derfor ikke med i tabellens betalinger eller gældstal.
+`overview.mjs` og `analysis.mjs` genbruger de beregnede forløb, den fælles balance og gældskrydset. Oversigten og kortene deler betalingsfilteret, maksimalt 1.000 kr. mere pr. måned, uden afrunding før filtrering. Ved bidragsspænd bruges den høje månedsbetaling. F-kort og afdragsfrihed står sidst. Ukendte kurser giver ingen beregnet række; gamle kurser får ingen ny tidsvurdering. Friværdikontoen fortsætter uændret og er derfor ikke med i tabellens betalinger eller gældstal.
+
+Farver suppleres altid af tekst: grøn betyder mindre betaling eller lavere sammenlignet omkostning, rød betyder mere, og gul betyder usikkerhed. Lavere månedsbetaling markeres ikke som en samlet økonomisk gevinst.

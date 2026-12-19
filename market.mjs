@@ -165,13 +165,13 @@ export function assessPaymentOptions(profile, principal, market, now = new Date(
     const rows = band.map(contribution => mortgage({principal: newPrincipal, rate: product.rate, contribution, quarters: 120, interestOnly, discount: loan.kundekroner_sats, discountQuarters: timing.discountQuarters}));
     const monthly = rows.map(r => r[1].payment / 3);
     const stressed = mortgage({principal: newPrincipal, rate: product.rate + 2, contribution: band[1], quarters: 120, interestOnly, discount: loan.kundekroner_sats, discountQuarters: timing.discountQuarters});
-    options.push({ product, type, interestOnly, contributionBand: band, monthly, currentMonthly: currentRows[1].payment / 3,
+    options.push({ product, type, interestOnly, contributionBand: band, monthly, currentMonthly: currentRows[1].payment / 3, loanRows: rows,
       newPrincipal, priceLoss: newPrincipal - principal, debtAfter10: rows[0][40].debt,
       finalRepayment: interestOnly ? newPrincipal : 0, minimumHomeValue: interestOnly ? newPrincipal / .6 : newPrincipal / .8,
       stressedMonthly: stressed[1].payment / 3 });
   }
   const amortising = options.filter(p => !p.interestOnly).sort((a,b) => a.monthly[1] - b.monthly[1]);
   const withoutPayments = options.filter(p => p.interestOnly).sort((a,b) => a.monthly[1] - b.monthly[1]);
-  return { currentMonthly: currentRows[1].payment / 3, currentDebtAfter10: currentRows[Math.min(40, currentRows.length - 1)].debt, cheapest: amortising[0] ?? null, interestOnly: withoutPayments[0] ?? null,
+  return { currentLoan: currentRows, currentMonthly: currentRows[1].payment / 3, currentDebtAfter10: currentRows[Math.min(40, currentRows.length - 1)].debt, cheapest: amortising[0] ?? null, interestOnly: withoutPayments[0] ?? null,
     compared: [...new Set(amortising.map(p => p.type))], timing };
 }

@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Vores huslån · Overblik og omlægning</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=20261219-14">
-  <script type="module" src="./app.mjs?v=20261219-14"></script>
+  <link rel="stylesheet" href="./style.css?v=20261219-15">
+  <script type="module" src="./app.mjs?v=20261219-15"></script>
 </head>
 <body>
 <a class="skip" href="#indhold">Gå til indhold</a>
@@ -23,12 +23,26 @@
   <section id="sammenligning" class="section" aria-labelledby="overview-heading">
     <div class="section-heading"><div><p class="eyebrow">01 / HURTIG OVERSIGT</p><h2 id="overview-heading">Vores muligheder. Side om side.</h2></div><a class="text-link" href="#overblik">Ret vores gæld ↓</a></div>
     <p class="comparison-intro">Sammenlign med vores nuværende lån i første række. Tryk på et lån for at se detaljerne.</p>
+    <div id="highlights" class="highlight-grid" aria-label="Tre måder at sammenligne lånene på"></div>
+    <div class="color-key" aria-label="Farvernes betydning"><span class="change good">↓ Lavere betaling</span><span class="change bad">↑ Højere betaling</span><span class="change uncertain">! Usikkerhed</span></div>
     <div class="overview-panel">
       <div class="overview-scroll" role="region" aria-label="Sammenligning af vores lånemuligheder, rul til siden for flere kolonner" tabindex="0">
         <table class="overview-table"><caption class="visually-hidden">Realkreditlån med højst 1.000 kr. ekstra i beregnet månedlig betaling</caption><thead><tr><th scope="col">Lån</th><th scope="col">Pr. måned</th><th scope="col">Kurstab</th><th scope="col">Gæld om 10 år</th><th scope="col">Tid til balance</th></tr></thead><tbody id="overview-rows"></tbody></table>
       </div>
-      <div class="overview-footer"><p class="overview-scroll-hint"><span aria-hidden="true">↔</span> Rul til siden for at se hele tabellen.</p><p>Kun realkreditten. Friværdikontoen fortsætter som nu. Før skat, gebyrer og fremtidig kursgevinst.</p><p>Lån med mere end 1.000 kr. ekstra pr. måned er skjult.</p><p id="overview-status" role="status" aria-live="polite">Henter kurser til sammenligningen…</p></div>
+      <div class="overview-footer"><p class="overview-scroll-hint"><span aria-hidden="true">↔</span> Rul til siden for at se hele tabellen.</p><p>Balance = betalinger + restgæld på begge lån. Kun realkreditten, før skat, gebyrer og fremtidig kursgevinst. Variabel rente holdes uændret i beregningen.</p><p>Lån med mere end 1.000 kr. ekstra pr. måned er skjult.</p><p id="overview-status" role="status" aria-live="polite">Henter kurser til sammenligningen…</p></div>
     </div>
+    <details class="panel scenario-block"><summary>Hvis vi sælger om 5 eller 10 år</summary>
+      <div class="scenario-heading"><h3 id="sale-heading">Hvis vi sælger om 10 år</h3><div class="year-switch" role="group" aria-label="Tid til salg"><button type="button" data-sale-years="5" aria-pressed="false">5 år</button><button type="button" data-sale-years="10" aria-pressed="true">10 år</button></div></div>
+      <p class="hint">Betalinger og gæld på realkreditten. Den laveste sum er billigst i beregningen. Kontogælden er uændret og er derfor udeladt.</p>
+      <div class="overview-scroll" role="region" aria-label="Sammenligning ved salg" tabindex="0"><table class="overview-table sale-table"><thead><tr><th scope="col">Lån</th><th scope="col">Betalt indtil salg</th><th scope="col">Gæld ved salg</th><th scope="col">Betalinger + gæld</th><th scope="col">Sammenlignet med nu</th></tr></thead><tbody id="sale-rows"></tbody></table></div>
+      <p class="hint">Gælden vises til kurs 100. Faktisk indfrielse kan koste mere eller mindre. Fremtidige kurser, skat, gebyrer og salgsudgifter kendes ikke og er ikke med. Variable renter er fastholdt som et scenarie.</p>
+    </details>
+    <details class="panel scenario-block"><summary>Brug besparelsen på friværdikontoen</summary>
+      <h3>Lavere konto i stedet for større rådighedsbeløb</h3><p id="credit-basis" class="hint"></p>
+      <div class="overview-scroll" role="region" aria-label="Afdrag på friværdikontoen med lånebesparelsen" tabindex="0"><table class="overview-table credit-table"><thead><tr><th scope="col">Lån</th><th scope="col">Kontogæld om 10 år</th><th scope="col">Sparede kontorenter over 10 år</th><th scope="col">Kontoen er gældfri efter</th></tr></thead><tbody id="credit-rows"></tbody></table></div>
+      <p class="hint">Besparelsen og de sparede kontorenter bruges til afdrag. Renterne holdes uændrede, og vi regner uden andre afdrag på kontoen. Renten betales løbende, provisionen fortsætter uændret. Før skat og omlægningsgebyrer.</p>
+    </details>
+    <details class="panel scenario-block"><summary>Kursændringer siden sidst</summary><div id="history-content"></div><p class="hint">Virkningen regnes med jeres aktuelle gæld og samme løbetid i begge observationer. Historikken indeholder kun offentlige kurser, aldrig de indtastede saldi.</p></details>
   </section>
 
   <section id="overblik" class="section"><div class="section-heading"><div><p class="eyebrow">02 / VORES LÅN</p><h2>To lån. Vores samlede gæld.</h2></div><span class="muted small">Senest oplyste beløb · danske kroner</span></div>
@@ -39,7 +53,7 @@
 
   <section id="forslag" class="section"><div class="section-heading"><div><p class="eyebrow">03 / OMLÆGNINGSFORSLAG</p><h2>Hvilket lån giver mening for os?</h2></div><button id="search-market" class="button primary" type="button">Vis nyeste kurser ↻</button></div>
     <div class="panel market-intro"><p id="market-basis"></p><p id="market-status" class="hint" role="status" aria-live="polite">Henter kurser…</p><p class="hint">Vi sammenligner lavere rente, lav månedsbetaling og afdragsfrihed. Tallene er foreløbige. Banken skal bekræfte den samlede pris.</p></div>
-    <p id="current-monthly" class="comparison-intro"></p><p class="hint">Lån med mere end 1.000 kr. ekstra pr. måned er skjult.</p><p class="comparison-intro">Tiderne er overslag før gebyrer og kursgevinst. Ved højere ydelse viser vi både, hvornår gælden er lavere, og hvornår betalinger og gæld samlet er i balance.</p>
+    <p id="current-monthly" class="comparison-intro"></p><p class="hint">Lån med mere end 1.000 kr. ekstra pr. måned er skjult.</p><p class="comparison-intro">Alle lån bruger samme balance: betalinger + restgæld. Tiderne er før gebyrer, skat og fremtidig kursgevinst. Ved variabel rente er det et scenarie med uændret rente.</p>
     <div id="offers" aria-live="polite"></div>
     <h3 class="more-options">Lav månedsbetaling og afdragsfrihed</h3><div id="payment-options" aria-live="polite"></div>
     <details class="panel extra" id="missing-prices"></details>

@@ -47,15 +47,15 @@ test('F-kort og afdragsfrihed kommer efter de almindelige faste lån og linker t
   assert.equal(new Set(rows.map(r => r.id)).size, rows.length);
 });
 
-test('Højere ydelse bruger samlet balance og gældskryds, lavere ydelse bruger kurstab via ydelsen', () => {
+test('Alle lån bruger samlet balance, højere ydelse viser også gældskrydset', () => {
   const {rows, regular} = overview();
   const high = rows.find(r => r.kind === 'faster');
   const candidate = regular.candidates.find(c => `offer-${c.bond.isin}` === high.id);
   assert.equal(high.timing.kind, 'total');
-  assert.equal(high.timing.months, candidate.calculation.firstBreakQuarter * 3);
-  assert.ok(high.timing.crossing.months < high.timing.months);
+  assert.equal(high.timing.minMonths, candidate.calculation.firstBreakQuarter * 3);
+  assert.ok(high.timing.crossing.months < high.timing.minMonths);
   assert.ok(high.timing.crossing.extraPaid > 0);
-  assert.equal(rows.find(r => r.kind === 'fixed').timing.kind, 'payment');
+  assert.equal(rows.find(r => r.kind === 'fixed').timing.kind, 'total');
 });
 
 test('Ændret restgæld opdaterer hele oversigten, kontoen ændrer ikke uændret realkredit', () => {

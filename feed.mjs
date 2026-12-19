@@ -1,4 +1,4 @@
-import { marketAge } from './market.mjs?v=20261219-10';
+import { marketAge } from './market.mjs?v=20261219-15';
 
 // Browseren læser kun sidens eget kursgrundlag. Kilderne opdateres af GitHub Actions.
 export async function loadPublishedMarket(fetcher = fetch) {
@@ -14,5 +14,5 @@ export async function loadPublishedMarket(fetcher = fetch) {
 export function publishedMarketState(data, now = new Date()) {
   const quotes = [...(data.bonds ?? []).filter(b => b.open !== false && Number.isFinite(b.calculationPrice) && b.calculationPrice > 0), ...(data.loanProducts ?? [])];
   const fresh = quotes.some(q => marketAge(q.quoteDate, now) >= 0 && marketAge(q.quoteDate, now) <= 3);
-  return { fresh, retrievedAt: data.retrievedAt ?? null, lastSearchFailed: data.lastSearch?.success === false };
+  return { fresh, retrievedAt: data.retrievedAt ?? null, lastSearchFailed: data.lastSearch?.success === false, retained: quotes.some(q => q.retained === true) };
 }
