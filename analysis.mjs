@@ -45,6 +45,23 @@ export function selectHighlights(rows) {
   ];
 }
 
+// Ét næste skridt ud fra den laveste beregnede 10 års sum ved fast rente.
+// Ukendte gebyrer og indfrielseskurser kræver stadig et konkret tilbud.
+export function selectRecommendation(rows) {
+  const current = rows.find(row => row.kind === 'current');
+  if (!current) return {status: 'unavailable'};
+  const options = rows.filter(row => row.kind !== 'current' && row.fresh && !row.variable
+    && row.monthly[1] <= current.monthly[1] + 1000);
+  const baseline = horizonTotals(current, 10).total[1];
+  options.sort((a, b) => horizonTotals(a, 10).total[1] - horizonTotals(b, 10).total[1]
+    || a.monthly[1] - b.monthly[1]);
+  const best = options[0];
+  const advantage10 = best ? baseline - horizonTotals(best, 10).total[1] : 0;
+  if (!best || advantage10 <= .005) return {status: 'keep', row: current, reason: !best ? 'no-current-offer' : 'no-gain'};
+  return {status: 'offer', row: best, advantage10, monthlyDifference: best.difference,
+    debtDifference10: current.debtAfter10 - best.debtAfter10};
+}
+
 export function repayCredit(calculation, principal, annualRate) {
   if (!Number.isFinite(principal) || principal < 0 || !Number.isFinite(annualRate) || annualRate < 0 || annualRate > 100) throw new Error('Ugyldige kontotal.');
   const {oldLoan, newLoan} = calculation;

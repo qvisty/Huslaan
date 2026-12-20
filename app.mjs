@@ -1,9 +1,9 @@
 import { indicativeDates, firstDebtCrossing } from './model.mjs?v=20261219-12';
 import { assessMarket, assessPaymentOptions } from './market.mjs?v=20261219-15';
 import { loadPublishedMarket, publishedMarketState } from './feed.mjs?v=20261219-15';
-import { overviewRows, visibleCandidates, visiblePaymentOption } from './overview.mjs?v=20261219-15';
+import { overviewRows, visibleCandidates, visiblePaymentOption } from './overview.mjs?v=20261220-1';
 
-import { selectHighlights, horizonTotals, creditScenario, historyEffects } from './analysis.mjs?v=20261219-15';
+import { selectHighlights, selectRecommendation, horizonTotals, creditScenario, historyEffects } from './analysis.mjs?v=20261220-1';
 
 const $ = id => document.getElementById(id);
 const money = n => new Intl.NumberFormat('da-DK', { style: 'currency', currency: 'DKK', maximumFractionDigits: 0 }).format(n);
@@ -61,6 +61,36 @@ function debtCrossingDetails(metrics, calculation, fresh) {
   if (!crossing) detail(metrics, 'Lavere restgæld efter', 'Intet kryds i lånets løbetid');
   else detail(metrics, 'Lavere restgæld efter', crossing.months ? `Ca. ${duration(crossing.months)}` : 'Fra start', `${money(Math.abs(crossing.extraPaid))} ${crossing.extraPaid >= 0 ? 'mere' : 'mindre'} betalt indtil da.`);
   return crossing;
+}
+function recommendationMessage(title, message) {
+  const parent = $('anbefaling'); parent.replaceChildren(); parent.classList.add('recommendation-wait');
+  block(parent, 'p', 'Vores bedste næste skridt', 'eyebrow');
+  const heading = block(parent, 'h2', title); heading.id = 'recommendation-heading';
+  block(parent, 'p', message, 'recommendation-note');
+}
+function renderRecommendation() {
+  const result = selectRecommendation(comparisonRows);
+  if (result.status === 'unavailable') {
+    recommendationMessage('Afventer vores lånetal', 'Anbefalingen vises, når gælden og kurserne er indlæst.'); return;
+  }
+  if (result.status === 'keep') {
+    recommendationMessage('Behold vores nuværende lån foreløbig', result.reason === 'no-current-offer'
+      ? 'Vi mangler en aktuel kurs på en fastforrentet mulighed inden for vores betalingsgrænse.'
+      : 'Ingen af de viste lån med fast rente er billigere samlet over 10 år i beregningen.'); return;
+  }
+  const row = result.row, parent = $('anbefaling'); parent.replaceChildren(); parent.classList.remove('recommendation-wait');
+  const head = block(parent, 'div', '', 'recommendation-head');
+  const intro = block(head, 'div', ''); block(intro, 'p', 'Vores bedste næste skridt', 'eyebrow');
+  const heading = block(intro, 'h2', `Indhent tilbud på ${loanLabel(row)}${row.kind === 'interestOnly' ? ' uden afdrag' : ''}`); heading.id = 'recommendation-heading';
+  block(intro, 'p', 'Lavest beregnet samlet over 10 år blandt de viste lån med fast rente.', 'recommendation-note');
+  const link = block(head, 'a', 'Se forslaget ↓', 'button primary'); link.href = `#${row.id}`;
+  const metrics = block(parent, 'dl', '', 'recommendation-metrics');
+  const payment = detail(metrics, 'Betaling pr. måned', range(row.monthly), `Vores lån nu: ca. ${money(comparisonRows[0].monthly[0])}`);
+  const [low, high] = result.monthlyDifference;
+  block(payment, 'small', high <= 0 ? `${range([-high, -low])} mindre end nu` : low >= 0 ? `${range([low, high])} mere end nu` : 'Kan være højere eller lavere end nu', `payment-change ${changeClass(low, high)}`);
+  detail(metrics, 'Fordel over 10 år, før gebyrer', `${money(result.advantage10)} mindre`, 'Betalinger + restgæld.');
+  detail(metrics, 'Samlet økonomi i balance efter', timeLabel(row.timing), 'Før skat, gebyrer og fremtidig kursgevinst.');
+  block(parent, 'p', `Kurs fra ${dateText(row.quoteDate)}${row.retained ? ', senest gemte kurs' : ''}. Bankens pris, bidrag og vilkår kan ændre anbefalingen.`, 'recommendation-note');
 }
 function renderOverview(rows) {
   const parent = $('overview-rows'); parent.replaceChildren();
@@ -222,6 +252,7 @@ function renderOffers(principal, creditPrincipal) {
   const result = assessMarket(profile, principal, creditPrincipal, market);
   const paymentResult = assessPaymentOptions(profile, principal, market);
   comparisonRows = overviewRows(profile, result, paymentResult);
+  renderRecommendation();
   renderPaymentOptions(paymentResult);
   renderOverview(comparisonRows);
   renderHighlights(); renderSale(); renderCredit(creditPrincipal); renderHistory(principal, result.timing);
@@ -325,6 +356,7 @@ async function refreshMarket() {
     market = await loadPublishedMarket(); render();
     text('market-status', marketStatus());
   } catch {
+    if (!market) recommendationMessage('Afvent en aktuel kurs', 'Kurserne kunne ikke indlæses. Prøv igen under forslagene.');
     text('overview-status', market ? marketStatus() : 'Kurserne kunne ikke indlæses. Prøv igen under forslagene.');
     text('market-status', market
       ? `Siden kunne ikke genindlæse kurserne. ${marketStatus()}`
@@ -345,7 +377,7 @@ function render() {
     renderOffers(principal, credit);
   } catch (error) {
     for (const id of ['total-debt', 'mortgage-debt', 'credit-debt', 'bank-interest-year']) text(id, '…');
-    $('offers').replaceChildren(); $('payment-options').replaceChildren(); $('overview-rows').replaceChildren(); comparisonRows = []; for (const id of ['highlights', 'sale-rows', 'credit-rows', 'history-content']) $(id).replaceChildren(); text('overview-status', 'Tjek de to gældsbeløb.'); text('current-monthly', ''); text('status', error.message); $('status').classList.add('error');
+    $('offers').replaceChildren(); $('payment-options').replaceChildren(); $('overview-rows').replaceChildren(); comparisonRows = []; for (const id of ['highlights', 'sale-rows', 'credit-rows', 'history-content']) $(id).replaceChildren(); recommendationMessage('Tjek de to gældsbeløb', 'Anbefalingen opdateres, når begge beløb er gyldige.'); text('overview-status', 'Tjek de to gældsbeløb.'); text('current-monthly', ''); text('status', error.message); $('status').classList.add('error');
   }
 }
 
@@ -383,4 +415,4 @@ try {
   if (!response.ok) throw new Error('Låneoplysningerne kunne ikke indlæses.');
   profile = await response.json();
   fixedDetails(); restore(); await refreshMarket();
-} catch (error) { text('status', error.message); $('status').classList.add('error'); }
+} catch (error) { recommendationMessage('Låneoplysningerne kunne ikke indlæses', 'Prøv at genindlæse siden.'); text('status', error.message); $('status').classList.add('error'); }

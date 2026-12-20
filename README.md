@@ -105,3 +105,9 @@ Afsnittet `#sammenligning` viser vores nuværende lån først og derefter de sam
 `overview.mjs` og `analysis.mjs` genbruger de beregnede forløb, den fælles balance og gældskrydset. Oversigten og kortene deler betalingsfilteret, maksimalt 1.000 kr. mere pr. måned, uden afrunding før filtrering. Ved bidragsspænd bruges den høje månedsbetaling. F-kort og afdragsfrihed står sidst. Ukendte kurser giver ingen beregnet række; gamle kurser får ingen ny tidsvurdering. Friværdikontoen fortsætter uændret og er derfor ikke med i tabellens betalinger eller gældstal.
 
 Farver suppleres altid af tekst: grøn betyder mindre betaling eller lavere sammenlignet omkostning, rød betyder mere, og gul betyder usikkerhed. Lavere månedsbetaling markeres ikke som en samlet økonomisk gevinst.
+
+## Én anbefaling øverst
+
+`selectRecommendation` vælger det fastforrentede, aktuelle forslag med den laveste beregnede sum af betalinger og nominel restgæld over 10 år. Den høje ende af et bidragsspænd bruges, og månedsbetalingen må højst være 1.000 kr. over nuværende. Valget er blandt de viste muligheder og er ikke en rangering af hele markedet. Variable renter udpeges ikke som den sikreste samlede anbefaling ud fra en antagelse om uændret fremtidig rente.
+
+Feltet anbefaler at indhente et tilbud, ikke at gennemføre en omlægning. Det viser betaling med nuværende reference, samlet beregnet fordel før gebyrer, første balancepunkt og kursdato. Skat, ukendte gebyrer, individuelle bidrag, kreditgodkendelse og fremtidige indfrielseskurser kan ændre resultatet. Hvis ingen aktuel, fastforrentet mulighed giver en lavere sum, anbefales det at beholde lånet foreløbig. Ved ugyldige saldi eller manglende data fjernes en tidligere anbefaling.

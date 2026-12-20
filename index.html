@@ -8,13 +8,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Vores huslån · Overblik og omlægning</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=20261219-15">
-  <script type="module" src="./app.mjs?v=20261219-15"></script>
+  <link rel="stylesheet" href="./style.css?v=20261220-1">
+  <script type="module" src="./app.mjs?v=20261220-1"></script>
 </head>
 <body>
 <a class="skip" href="#indhold">Gå til indhold</a>
 <header class="topbar"><a class="brand" href="#"><span class="brand-icon">⌂</span> Vores huslån<span class="brand-sub">Overblik og næste skridt</span></a><span class="privacy-pill"><span class="dot"></span> Personlige lånevilkår</span></header>
 <main id="indhold">
+  <section id="anbefaling" class="recommendation recommendation-wait" aria-labelledby="recommendation-heading" aria-live="polite"><p class="eyebrow">Vores bedste næste skridt</p><h2 id="recommendation-heading">Finder vores bedste mulighed…</h2><p class="recommendation-note">Henter vores låneoplysninger og kurser.</p></section>
   <section class="hero"><div><p class="eyebrow">VORES LÅN · VORES MULIGHEDER</p><h1>Et klart blik på<br>vores næste lån.</h1><p class="hero-text">Vores realkredit og friværdikonto samlet ét sted.<br class="desktop"> Alle forslag tager afsæt i vores gæld og lånevilkår.</p><div class="hero-actions"><a class="button primary" href="#sammenligning">Se hurtig oversigt <span aria-hidden="true">↗</span></a></div></div><div class="hero-card"><div class="mini-label">NUVÆRENDE REALKREDIT</div><div class="hero-rate"><span id="hero-rate">5</span><span>%</span></div><div class="hero-card-bottom"><span>Fast rente med afdrag</span><span class="hero-tag">Fokus på nedkonvertering</span></div><div class="orbit" aria-hidden="true"></div></div></section>
   <div class="mode-bar"><div><span class="badge" id="mode-badge">Vores låneoplysninger</span><span id="mode-description">Henter vores lånebeløb…</span></div><button id="reset" type="button">Gendan oplyste saldi ↺</button></div>
   <p id="status" class="status" role="status" aria-live="polite"></p>

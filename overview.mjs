@@ -1,4 +1,4 @@
-import { compareSchedules, balanceTiming } from './analysis.mjs?v=20261219-15';
+import { compareSchedules, balanceTiming } from './analysis.mjs?v=20261220-1';
 
 export const MAX_EXTRA_MONTHLY = 1000;
 export const visibleCandidates = candidates => candidates.filter(c => c.calculation.monthlySaving >= -MAX_EXTRA_MONTHLY);
