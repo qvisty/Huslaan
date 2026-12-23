@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "retrievedAt": "2026-12-23T14:52:07.039974+00:00",
+  "retrievedAt": "2026-12-23T20:39:23.590382+00:00",
   "provider": "Nykredit Markets, Market Update",
   "method": "official_report",
   "source": "https://www.nykredit.dk/globalassets/markets/ftp/markets/dk/fixed-income/morgenrapportdk.pdf",
@@ -175,7 +175,7 @@
       "maturity": "2059-10-01",
       "referenceOnly": true,
       "retained": false,
-      "lastConfirmedAt": "2026-12-23T14:52:07.039974+00:00"
+      "lastConfirmedAt": "2026-12-23T20:39:23.590382+00:00"
     },
     {
       "isin": "DK0009551327",
@@ -669,7 +669,7 @@
     "note": "Markedsreference, ikke indfrielsestilbud. Beregningen bruger kurs 100 ved rettidig opsigelse til termin, ikke opkøb til denne referencekurs."
   },
   "lastSearch": {
-    "at": "2026-12-23T14:52:07.039974+00:00",
+    "at": "2026-12-23T20:39:23.590382+00:00",
     "success": true,
     "partial": true,
     "accepted": 1,
