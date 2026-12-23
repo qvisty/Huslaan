@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "retrievedAt": "2026-12-22T20:51:05.555940+00:00",
-  "provider": "Totalkredit / Nykredit, offentlig kursservice",
-  "method": "official_api",
-  "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
+  "retrievedAt": "2026-12-23T14:52:07.039974+00:00",
+  "provider": "Nykredit Markets, Market Update",
+  "method": "official_report",
+  "source": "https://www.nykredit.dk/globalassets/markets/ftp/markets/dk/fixed-income/morgenrapportdk.pdf",
   "note": "Officielle udbetalingskurser med kursfradrag allerede fratrukket. Endelig kurs og individuelle vilkår skal bekræftes.",
   "tariff": {
     "validFrom": "2026-07-01",
@@ -36,8 +36,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2029-01-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009555823",
@@ -58,8 +59,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2030-01-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009552721",
@@ -80,8 +82,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2029-07-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009552648",
@@ -102,8 +105,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2029-07-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009553612",
@@ -124,8 +128,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2039-10-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009549347",
@@ -146,8 +151,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2028-07-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009552994",
@@ -160,16 +166,16 @@
       "interestOnlyYears": 0,
       "product": "Fast rente",
       "maxYears": 30,
-      "open": true,
-      "referencePrice": 95.62,
-      "calculationPrice": 95.62,
-      "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
+      "open": null,
+      "referencePrice": 96.02,
+      "calculationPrice": 95.82,
+      "priceKind": "Markedsreference, Callable mortgage bonds",
       "quoteDate": "2026-12-22",
-      "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
+      "source": "https://www.nykredit.dk/globalassets/markets/ftp/markets/dk/fixed-income/morgenrapportdk.pdf#page=3",
       "maturity": "2059-10-01",
-      "referenceOnly": false,
+      "referenceOnly": true,
       "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "lastConfirmedAt": "2026-12-23T14:52:07.039974+00:00"
     },
     {
       "isin": "DK0009551327",
@@ -190,8 +196,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2028-07-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009553539",
@@ -212,8 +219,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2049-10-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009550949",
@@ -234,8 +242,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2029-01-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009552051",
@@ -256,8 +265,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2028-07-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009553299",
@@ -278,8 +288,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2059-10-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009545782",
@@ -300,8 +311,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2027-07-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009553109",
@@ -322,8 +334,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2059-10-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009545519",
@@ -344,8 +357,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2027-07-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009555666",
@@ -366,8 +380,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2030-07-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009547481",
@@ -388,8 +403,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2028-01-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009552804",
@@ -410,8 +426,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2029-07-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009547564",
@@ -432,8 +449,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2028-01-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009549180",
@@ -454,8 +472,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2029-01-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009556474",
@@ -476,8 +495,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2059-10-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009556201",
@@ -498,8 +518,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2059-10-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009556557",
@@ -520,8 +541,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2049-10-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009557449",
@@ -542,8 +564,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2030-01-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009556987",
@@ -564,8 +587,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2030-07-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009554693",
@@ -586,8 +610,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2029-07-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009547804",
@@ -608,8 +633,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2028-01-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     },
     {
       "isin": "DK0009553455",
@@ -630,8 +656,9 @@
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2059-10-01",
       "referenceOnly": false,
-      "retained": false,
-      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00"
+      "retained": true,
+      "lastConfirmedAt": "2026-12-22T20:51:05.555940+00:00",
+      "retainedReason": "missing_quote"
     }
   ],
   "currentBondReference": {
@@ -642,13 +669,13 @@
     "note": "Markedsreference, ikke indfrielsestilbud. Beregningen bruger kurs 100 ved rettidig opsigelse til termin, ikke opkøb til denne referencekurs."
   },
   "lastSearch": {
-    "at": "2026-12-22T20:51:05.555940+00:00",
+    "at": "2026-12-23T14:52:07.039974+00:00",
     "success": true,
     "partial": true,
-    "accepted": 28,
-    "retained": 2,
+    "accepted": 1,
+    "retained": 29,
     "errors": [
-      "Kontantlånsrenter: TimeoutError"
+      "Kursservice: TimeoutError"
     ]
   },
   "loanProducts": [
@@ -1037,6 +1064,92 @@
           "cashLoan": false,
           "referenceOnly": false,
           "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        },
+        {
+          "key": "DK0009553109",
+          "price": 92.33,
+          "rate": 4,
+          "quoteDate": "2026-12-22",
+          "cashLoan": false,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        },
+        {
+          "key": "DK0009553455",
+          "price": 66.62,
+          "rate": 1,
+          "quoteDate": "2026-12-22",
+          "cashLoan": false,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        },
+        {
+          "key": "DK0009553539",
+          "price": 94.54,
+          "rate": 3.5,
+          "quoteDate": "2026-12-22",
+          "cashLoan": false,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        },
+        {
+          "key": "DK0009553612",
+          "price": 92.85,
+          "rate": 2,
+          "quoteDate": "2026-12-22",
+          "cashLoan": false,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        },
+        {
+          "key": "DK0009555823",
+          "price": 99.65,
+          "rate": 3.0176,
+          "quoteDate": "2026-12-22",
+          "cashLoan": false,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        },
+        {
+          "key": "DK0009556557",
+          "price": 97.71,
+          "rate": 4,
+          "quoteDate": "2026-12-22",
+          "cashLoan": false,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        },
+        {
+          "key": "F3:30",
+          "price": null,
+          "rate": 3.3125,
+          "quoteDate": "2026-12-22",
+          "cashLoan": true,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        },
+        {
+          "key": "F5:30",
+          "price": null,
+          "rate": 3.3713,
+          "quoteDate": "2026-12-22",
+          "cashLoan": true,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-23T14:52:07.039974+00:00",
+      "quotes": [
+        {
+          "key": "DK0009552994",
+          "price": 95.82,
+          "rate": 4,
+          "quoteDate": "2026-12-22",
+          "cashLoan": false,
+          "referenceOnly": true,
+          "source": "https://www.nykredit.dk/globalassets/markets/ftp/markets/dk/fixed-income/morgenrapportdk.pdf#page=3"
         },
         {
           "key": "DK0009553109",
