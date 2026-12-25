@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "retrievedAt": "2026-12-24T14:48:34.149968+00:00",
-  "provider": "Nykredit Markets, Market Update",
-  "method": "official_report",
-  "source": "https://www.nykredit.dk/globalassets/markets/ftp/markets/dk/fixed-income/morgenrapportdk.pdf",
+  "retrievedAt": "2026-12-25T14:44:52.737587+00:00",
+  "provider": "Totalkredit / Nykredit, offentlig kursservice",
+  "method": "official_api",
+  "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
   "note": "Officielle udbetalingskurser med kursfradrag allerede fratrukket. Endelig kurs og individuelle vilkår skal bekræftes.",
   "tariff": {
     "validFrom": "2026-07-01",
@@ -23,7 +23,7 @@
       "rate": 2.6179,
       "currentRate": 2.6179,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -32,13 +32,12 @@
       "referencePrice": 100,
       "calculationPrice": 100,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2029-01-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009555823",
@@ -46,7 +45,7 @@
       "rate": 2.5063,
       "currentRate": 2.5063,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -55,13 +54,12 @@
       "referencePrice": 99.7,
       "calculationPrice": 99.7,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2030-01-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009552721",
@@ -69,7 +67,7 @@
       "rate": 2.4455,
       "currentRate": 2.4455,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -78,13 +76,12 @@
       "referencePrice": 99.6,
       "calculationPrice": 99.6,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2029-07-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009552648",
@@ -92,7 +89,7 @@
       "rate": 2.4455,
       "currentRate": 2.4455,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -101,13 +98,12 @@
       "referencePrice": 99.6,
       "calculationPrice": 99.6,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2029-07-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009553612",
@@ -115,7 +111,7 @@
       "rate": 2,
       "currentRate": 2,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": false,
       "interestOnlyYears": 0,
       "product": "Fast rente",
@@ -124,13 +120,12 @@
       "referencePrice": 92.84,
       "calculationPrice": 92.84,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2039-10-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009549347",
@@ -138,7 +133,7 @@
       "rate": 2.5063,
       "currentRate": 2.5063,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -147,13 +142,12 @@
       "referencePrice": 99.8,
       "calculationPrice": 99.8,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2028-07-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009552994",
@@ -161,7 +155,7 @@
       "rate": 4,
       "currentRate": 4,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": false,
       "interestOnlyYears": 0,
       "product": "Fast rente",
@@ -170,13 +164,12 @@
       "referencePrice": 95.52,
       "calculationPrice": 95.52,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2059-10-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "older_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009551327",
@@ -184,7 +177,7 @@
       "rate": 2.5063,
       "currentRate": 2.5063,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -193,13 +186,12 @@
       "referencePrice": 99.8,
       "calculationPrice": 99.8,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2028-07-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009553539",
@@ -207,7 +199,7 @@
       "rate": 3.5,
       "currentRate": 3.5,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": false,
       "interestOnlyYears": 0,
       "product": "Fast rente",
@@ -216,13 +208,12 @@
       "referencePrice": 94.46,
       "calculationPrice": 94.46,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2049-10-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009550949",
@@ -230,7 +221,7 @@
       "rate": 2.5266,
       "currentRate": 2.5266,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -239,13 +230,12 @@
       "referencePrice": 99.8,
       "calculationPrice": 99.8,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2029-01-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009552051",
@@ -253,7 +243,7 @@
       "rate": 2.5063,
       "currentRate": 2.5063,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -262,13 +252,12 @@
       "referencePrice": 99.8,
       "calculationPrice": 99.8,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2028-07-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009553299",
@@ -276,7 +265,7 @@
       "rate": 3.5,
       "currentRate": 3.5,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": false,
       "interestOnlyYears": 0,
       "product": "Fast rente",
@@ -285,13 +274,12 @@
       "referencePrice": 91.66,
       "calculationPrice": 91.66,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2059-10-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009545782",
@@ -299,7 +287,7 @@
       "rate": 2.4252,
       "currentRate": 2.4252,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -308,13 +296,12 @@
       "referencePrice": 99.75,
       "calculationPrice": 99.75,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2027-07-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009553109",
@@ -322,7 +309,7 @@
       "rate": 4,
       "currentRate": 4,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": false,
       "interestOnlyYears": 30,
       "product": "Fastrente+",
@@ -331,13 +318,12 @@
       "referencePrice": 92.23,
       "calculationPrice": 92.23,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2059-10-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009545519",
@@ -345,7 +331,7 @@
       "rate": 2.4354,
       "currentRate": 2.4354,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -354,13 +340,12 @@
       "referencePrice": 99.75,
       "calculationPrice": 99.75,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2027-07-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009555666",
@@ -368,7 +353,7 @@
       "rate": 0,
       "currentRate": 0,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -377,13 +362,12 @@
       "referencePrice": 99.8,
       "calculationPrice": 99.8,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2030-07-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009547481",
@@ -391,7 +375,7 @@
       "rate": 2.4759,
       "currentRate": 2.4759,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -400,13 +384,12 @@
       "referencePrice": 99.75,
       "calculationPrice": 99.75,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2028-01-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009552804",
@@ -414,7 +397,7 @@
       "rate": 2.557,
       "currentRate": 2.557,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -423,13 +406,12 @@
       "referencePrice": 99.85,
       "calculationPrice": 99.85,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2029-07-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009547564",
@@ -437,7 +419,7 @@
       "rate": 2.4962,
       "currentRate": 2.4962,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -446,13 +428,12 @@
       "referencePrice": 99.75,
       "calculationPrice": 99.75,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2028-01-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009549180",
@@ -460,7 +441,7 @@
       "rate": 2.6077,
       "currentRate": 2.6077,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -469,13 +450,12 @@
       "referencePrice": 99.95,
       "calculationPrice": 99.95,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2029-01-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009556474",
@@ -483,7 +463,7 @@
       "rate": 5,
       "currentRate": 5,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": false,
       "interestOnlyYears": 30,
       "product": "Fastrente+",
@@ -492,13 +472,12 @@
       "referencePrice": 99.86,
       "calculationPrice": 99.86,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2059-10-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009556201",
@@ -506,7 +485,7 @@
       "rate": 5,
       "currentRate": 5,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": false,
       "interestOnlyYears": 0,
       "product": "Fast rente",
@@ -515,13 +494,12 @@
       "referencePrice": 101.07,
       "calculationPrice": 101.07,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2059-10-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009556557",
@@ -529,7 +507,7 @@
       "rate": 4,
       "currentRate": 4,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": false,
       "interestOnlyYears": 0,
       "product": "Fast rente",
@@ -538,13 +516,12 @@
       "referencePrice": 97.64,
       "calculationPrice": 97.64,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2049-10-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009557449",
@@ -552,7 +529,7 @@
       "rate": 2.5063,
       "currentRate": 2.5063,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -561,13 +538,12 @@
       "referencePrice": 99.9,
       "calculationPrice": 99.9,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2030-01-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009556987",
@@ -575,7 +551,7 @@
       "rate": 0,
       "currentRate": 0,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -584,13 +560,12 @@
       "referencePrice": 99.9,
       "calculationPrice": 99.9,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2030-07-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009554693",
@@ -598,7 +573,7 @@
       "rate": 2.557,
       "currentRate": 2.557,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -607,13 +582,12 @@
       "referencePrice": 99.9,
       "calculationPrice": 99.9,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2029-07-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009547804",
@@ -621,7 +595,7 @@
       "rate": 2.4556,
       "currentRate": 2.4556,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": true,
       "interestOnlyYears": 0,
       "product": "F-kort",
@@ -630,13 +604,12 @@
       "referencePrice": 99.7,
       "calculationPrice": 99.7,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2028-01-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "isin": "DK0009553455",
@@ -644,7 +617,7 @@
       "rate": 1,
       "currentRate": 1,
       "referenceRate": null,
-      "rateDate": "2026-12-24",
+      "rateDate": "2026-12-25",
       "variable": false,
       "interestOnlyYears": 0,
       "product": "Fast rente",
@@ -653,13 +626,12 @@
       "referencePrice": 66.53,
       "calculationPrice": 66.53,
       "priceKind": "Officiel aktuel udbetalingskurs efter kursfradrag",
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
       "maturity": "2059-10-01",
       "referenceOnly": false,
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     }
   ],
   "currentBondReference": {
@@ -670,43 +642,39 @@
     "note": "Markedsreference, ikke indfrielsestilbud. Beregningen bruger kurs 100 ved rettidig opsigelse til termin, ikke opkøb til denne referencekurs."
   },
   "lastSearch": {
-    "at": "2026-12-24T20:37:43.532844+00:00",
-    "success": false,
+    "at": "2026-12-25T14:44:52.737587+00:00",
+    "success": true,
     "partial": false,
-    "accepted": 0,
-    "retained": 30,
-    "errors": [
-      "Kursservice: TimeoutError"
-    ]
+    "accepted": 30,
+    "retained": 0,
+    "errors": []
   },
   "loanProducts": [
     {
       "name": "F3 med afdrag",
       "product": "F3",
-      "rate": 3.3531,
+      "rate": 3.3552,
       "maxYears": 30,
       "variable": true,
       "cashLoan": true,
       "open": true,
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     },
     {
       "name": "F5 med afdrag",
       "product": "F5",
-      "rate": 3.391,
+      "rate": 3.3924,
       "maxYears": 30,
       "variable": true,
       "cashLoan": true,
       "open": true,
-      "quoteDate": "2026-12-24",
+      "quoteDate": "2026-12-25",
       "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/",
-      "retained": true,
-      "lastConfirmedAt": "2026-12-24T14:48:34.149968+00:00",
-      "retainedReason": "missing_quote"
+      "retained": false,
+      "lastConfirmedAt": "2026-12-25T14:44:52.737587+00:00"
     }
   ],
   "history": [
@@ -1306,6 +1274,92 @@
           "price": null,
           "rate": 3.391,
           "quoteDate": "2026-12-24",
+          "cashLoan": true,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-25T14:44:52.737587+00:00",
+      "quotes": [
+        {
+          "key": "DK0009552994",
+          "price": 95.52,
+          "rate": 4,
+          "quoteDate": "2026-12-25",
+          "cashLoan": false,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        },
+        {
+          "key": "DK0009553109",
+          "price": 92.23,
+          "rate": 4,
+          "quoteDate": "2026-12-25",
+          "cashLoan": false,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        },
+        {
+          "key": "DK0009553455",
+          "price": 66.53,
+          "rate": 1,
+          "quoteDate": "2026-12-25",
+          "cashLoan": false,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        },
+        {
+          "key": "DK0009553539",
+          "price": 94.46,
+          "rate": 3.5,
+          "quoteDate": "2026-12-25",
+          "cashLoan": false,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        },
+        {
+          "key": "DK0009553612",
+          "price": 92.84,
+          "rate": 2,
+          "quoteDate": "2026-12-25",
+          "cashLoan": false,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        },
+        {
+          "key": "DK0009555823",
+          "price": 99.7,
+          "rate": 2.5063,
+          "quoteDate": "2026-12-25",
+          "cashLoan": false,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        },
+        {
+          "key": "DK0009556557",
+          "price": 97.64,
+          "rate": 4,
+          "quoteDate": "2026-12-25",
+          "cashLoan": false,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        },
+        {
+          "key": "F3:30",
+          "price": null,
+          "rate": 3.3552,
+          "quoteDate": "2026-12-25",
+          "cashLoan": true,
+          "referenceOnly": false,
+          "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
+        },
+        {
+          "key": "F5:30",
+          "price": null,
+          "rate": 3.3924,
+          "quoteDate": "2026-12-25",
           "cashLoan": true,
           "referenceOnly": false,
           "source": "https://www.totalkredit.dk/boliglan/kurser-og-priser/"
